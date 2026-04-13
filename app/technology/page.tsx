@@ -6,6 +6,7 @@ const TechnologyPage = async ({
   searchParams: Promise<{ page?: string }>;
 }) => {
   const { page } = await searchParams;
+
   return (
     <div>
       <AllTechnology page={page as string} />
