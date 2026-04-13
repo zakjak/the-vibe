@@ -65,7 +65,7 @@ export const useToggleBookmark = (ownerId: string) => {
         ]) || [];
 
       const isAlreadySaved = previousArticles.some(
-        (a) => a.articleId === articleId
+        (a) => a.articleId === articleId,
       );
 
       const newData = isAlreadySaved
@@ -85,7 +85,7 @@ export const useToggleBookmark = (ownerId: string) => {
     onError: (err, savedArticle, onMutateResult, context) => {
       context.client.setQueryData(
         ["saved_article", ownerId],
-        onMutateResult?.previousArticles
+        onMutateResult?.previousArticles,
       );
     },
 

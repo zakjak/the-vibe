@@ -52,15 +52,16 @@ const ArticleStory = ({
   };
 
   const { data: savedArticle, isLoading } = useSavedArticle(
-    session?.user?.id as string
+    session?.user?.id as string,
   );
 
   const { mutate, data: toggleMark } = useToggleBookmark(
-    session?.user?.id as string
+    session?.user?.id as string,
   );
 
   const isSaving =
-    toggleMark?.some((item) => item.ownerId === session?.user?.id) ?? false;
+    Array.isArray(toggleMark) &&
+    toggleMark?.some((item) => item.ownerId === session?.user?.id);
 
   const isSavedData =
     savedArticle?.some((item) => item.ownerId === session?.user?.id) ?? false;
@@ -124,7 +125,7 @@ const ArticleStory = ({
               {articleStory?.article[1].length < 2 && (
                 <Link
                   href={`/profiles/${slugify(
-                    articleStory?.article[1][0]?.name as string
+                    articleStory?.article[1][0]?.name as string,
                   )}/${articleStory?.article[1][0]?.id}`}
                   className="flex items-center gap-2 whitespace-nowrap hover:underline"
                 >
@@ -149,7 +150,7 @@ const ArticleStory = ({
                                 <NavigationMenuLink asChild className="">
                                   <Link
                                     href={`/profiles/${slugify(
-                                      user?.name as string
+                                      user?.name as string,
                                     )}/${user?.id}`}
                                   >
                                     <div className="flex items-center gap-2 flex-nowrap px-2 py-2">
@@ -262,7 +263,7 @@ const ArticleStory = ({
         {plateToHtml(
           JSON.parse(articleStory?.article[0]?.story),
           articleStory?.article[0]?.images,
-          articleStory?.article[0]?.imagesTitle
+          articleStory?.article[0]?.imagesTitle,
         )}
       </div>
       <div className="mt-10 bg-gray-600 p-3 rounded-md text-white">

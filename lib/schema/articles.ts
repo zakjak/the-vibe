@@ -36,7 +36,7 @@ export const articles = table(
     disclaimer: t
       .text()
       .default(
-        "The views and opinions expressed in this article are those of the author and do not reflect position of The Vybe News. The Vybe News will not assume any responsibility for errors, omissions, or results obtained from the use of this content."
+        "The views and opinions expressed in this article are those of the author and do not reflect position of The Vybe News. The Vybe News will not assume any responsibility for errors, omissions, or results obtained from the use of this content.",
       ),
   },
   (table) => [
@@ -46,9 +46,9 @@ export const articles = table(
           setweight(to_tsvector('english', ${table.title}), 'A') ||
           setweight(to_tsvector('english', ${table.story}), 'B') ||
           setweight(to_tsvector('english', ${table.category}), 'C')
-      )`
+      )`,
     ),
-  ]
+  ],
 );
 
 // export const sponsors = table("sponsors", {
@@ -111,7 +111,7 @@ export const comments = table(
         })
         .onDelete("cascade"),
     };
-  }
+  },
 );
 
 export const commentVotes = table(
@@ -131,5 +131,5 @@ export const commentVotes = table(
   },
   (table) => ({
     uniqueUserVote: t.unique().on(table.commentId, table.userId),
-  })
+  }),
 );

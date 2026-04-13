@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
+
   try {
     const page = Number(searchParams.get("page")) || 1;
     const isLeader = searchParams.get("isLeader");
@@ -16,7 +17,7 @@ export async function GET(req: Request) {
       .where(
         isLeader === "true"
           ? and(eq(users.isAdmin, true), eq(users.isLeader, Boolean(isLeader)))
-          : eq(users.isAdmin, true)
+          : eq(users.isAdmin, true),
       )
       .limit(10)
       .offset(calculatePageNumber);

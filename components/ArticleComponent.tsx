@@ -16,7 +16,7 @@ const ArticleComponent = ({ id }: { id: number }) => {
 
   const { data: relatedArticles } = useRelatedArticles(
     data && data?.article[0]?.category,
-    id
+    id,
   );
 
   if (data?.error) {

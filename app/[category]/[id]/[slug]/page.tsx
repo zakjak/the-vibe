@@ -14,7 +14,7 @@ export async function generateMetadata({
     `${process.env.NEXT_PUBLIC_API_URL}/api/articles/article/${id}`,
     {
       cache: "no-store",
-    }
+    },
   )
     .then((r) => r.json())
     .then((data) => data.article);

@@ -111,7 +111,7 @@ export const useProfiles = ({ isLeader }: { isLeader?: boolean } = {}) => {
     queryKey: ["profiles", isLeader],
     queryFn: ({ pageParam }) =>
       fetch(`/api/profiles?page=${pageParam}&isLeader=${isLeader}`).then(
-        (res) => res.json()
+        (res) => res.json(),
       ),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {

@@ -4,13 +4,11 @@ import { NextResponse } from "next/server";
 
 export async function GET(
   req: Request,
-  { params }: { params: Promise<{ slug: string }> }
+  { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
 
   const name = slug.replaceAll("-", " ");
-
-  console.log(name);
 
   try {
     const user = await db.select().from(users).where(eq(users.name, name));

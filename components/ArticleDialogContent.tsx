@@ -45,7 +45,7 @@ const EditorComponent = dynamic(
   () => import("../components/TextEditor/SlateEditor"),
   {
     ssr: false,
-  }
+  },
 );
 
 export const imageSchema = z.object({
@@ -91,7 +91,7 @@ const formSchema = z.object({
           return false;
         }
       },
-      { message: "Invalid content format" }
+      { message: "Invalid content format" },
     ),
   tags: z.array(z.string()).nonempty(),
   images: z.array(imageSchema).optional(),
@@ -229,7 +229,7 @@ const ArticleDialogContent = ({
 
   const onSubmit = async (
     values: z.infer<typeof formSchema>,
-    isDraft: boolean
+    isDraft: boolean,
   ) => {
     setIsSubmitting(true);
 
@@ -437,7 +437,6 @@ const ArticleDialogContent = ({
       setOpenEdit(false);
     } finally {
       setIsSubmitting(false);
-      setIsSubmitting(false);
       setOpenEdit(false);
     }
   };
@@ -493,7 +492,7 @@ const ArticleDialogContent = ({
                       />
                     </FormControl>
                   ) : (
-                    <div className="w-64 mt-3 relative h-40">
+                    <div className="w-50 mt-3 relative h-40">
                       <FormControl>
                         <Input
                           {...form.register("image")}
