@@ -50,13 +50,15 @@ const TopCategoryStory = ({ topStory }: { topStory: Article }) => {
               topStory && topStory?.title?.replaceAll(" ", "-")
             }`}
           >
-            <Image
-              src={topStory?.image}
-              width={240}
-              height={240}
-              alt={`${topStory?.title}`}
-              className=" w-full h-56 object-cover"
-            />
+            <div className="relative w-full h-50">
+              <Image
+                src={topStory?.image}
+                alt={`${topStory?.title}`}
+                className=" w-full h-56 object-cover absolute"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              />
+            </div>
           </Link>
           <div>
             {isProfile && (

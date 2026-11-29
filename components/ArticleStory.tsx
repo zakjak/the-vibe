@@ -86,20 +86,23 @@ const ArticleStory = ({
         <h1 className="lg:text-3xl lg:font-semibold font-bold md:text-xl text-lg my-2">
           {articleStory?.article[0]?.title}
         </h1>
-        <div className="flex items-center gap-1 mb-4">
-          <span className="text-sm font-semibold tracking-wider">
+        <div className="flex text-[.7rem] items-center gap-1 mb-4">
+          <span className=" font-semibold tracking-wider">
             {articleStory?.article[0]?.category?.toUpperCase()}
           </span>
           <Separator className="bg-gray-400 h-4 w-0.5" />
           <span>{calculateTime(articleStory?.article[0]?.date)}</span>
         </div>
-        <Image
-          src={articleStory?.article[0]?.image || ""}
-          alt={`${articleStory?.article[0]?.imageTitle}` || "image"}
-          className="w-full h-full object-cover rounded-lg"
-          width={250}
-          height={250}
-        />
+        <div className="relative w-full h-70 md:h-75 lg:h-92">
+          <Image
+            src={articleStory?.article[0]?.image || ""}
+            alt={`${articleStory?.article[0]?.imageTitle}` || "image"}
+            className="w-full h-full object-cover rounded-lg absolute"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          />
+        </div>
+
         <h3 className="text-xs text-zinc-400 mt-2">
           {articleStory?.article[0]?.imageTitle}
         </h3>

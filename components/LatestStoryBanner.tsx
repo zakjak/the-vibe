@@ -14,13 +14,13 @@ const LatestStoryBanner = ({ article }: { article: Article }) => {
               article?.id
             }/${article?.title.replaceAll(" ", "-")}`}
           >
-            <div className="h-full w-full">
+            <div className="h-80 w-full relative">
               <Image
                 src={article?.image}
                 alt={`${article?.title}`}
-                height={240}
-                className="w-full h-full object-cover rounded-xl"
-                width={240}
+                className="w-full h-full object-cover rounded-xl absolute"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
             </div>
           </Link>
@@ -31,12 +31,14 @@ const LatestStoryBanner = ({ article }: { article: Article }) => {
           >
             <h2 className="font-bold hover:underline">{article?.title}</h2>
           </Link>
-          <CardFooter className="text-xs flex gap-2">
-            <span className="font-bold text-zinc-400">
+          <CardFooter className="text-[.6rem] flex gap-2">
+            <span className="font-semibold text-gray-200">
               {article?.category.toUpperCase()}
             </span>
             <Separator className="bg-gray-400 h-4 w-0.5" />
-            <span>{calculateTime(article?.date)}</span>
+            <span className="text-zinc-400">
+              {calculateTime(article?.date)}
+            </span>
           </CardFooter>
         </>
       )}

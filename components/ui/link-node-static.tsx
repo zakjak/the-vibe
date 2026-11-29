@@ -1,16 +1,22 @@
 import * as React from "react";
 
-import type { SlateElementProps, TLinkElement } from "platejs";
+import type { TLinkElement } from "platejs";
+import type { SlateElementProps } from "platejs/static";
 
 import { getLinkAttributes } from "@platejs/link";
-import { SlateElement } from "platejs";
+import { SlateElement } from "platejs/static";
+import { cn } from "@/lib/utils/utils";
+import { inlineSuggestionVariants } from "@/lib/suggestion";
 
 export function LinkElementStatic(props: SlateElementProps<TLinkElement>) {
   return (
     <SlateElement
       {...props}
       as="a"
-      className="font-medium text-primary underline decoration-primary underline-offset-4"
+      className={cn(
+        "font-medium text-primary underline decoration-primary underline-offset-4",
+        inlineSuggestionVariants(),
+      )}
       attributes={{
         ...props.attributes,
         ...getLinkAttributes(props.editor, props.element),

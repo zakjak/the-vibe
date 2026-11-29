@@ -4,10 +4,13 @@ import * as React from "react";
 
 import type { DropdownMenuProps } from "@radix-ui/react-dropdown-menu";
 
+import { exportToDocx } from "@platejs/docx-io";
 import { MarkdownPlugin } from "@platejs/markdown";
 import { ArrowDownToLineIcon } from "lucide-react";
-import { createSlateEditor, serializeHtml } from "platejs";
+import type { SlatePlugin } from "platejs";
+import { createSlateEditor } from "platejs";
 import { useEditorRef } from "platejs/react";
+import { serializeHtml } from "platejs/static";
 
 import {
   DropdownMenu,
@@ -20,6 +23,7 @@ import { BaseEditorKit } from "@/components/editor/editor-base-kit";
 
 import { EditorStatic } from "./editor-static";
 import { ToolbarButton } from "./toolbar";
+import { DocxExportKit } from "@/components/editor/plugins/docx-export-kit";
 
 const siteUrl = "https://platejs.org";
 
@@ -36,14 +40,14 @@ export function ExportToolbarButton(props: DropdownMenuProps) {
     const canvas = await html2canvas(editor.api.toDOMNode(editor)!, {
       onclone: (document: Document) => {
         const editorElement = document.querySelector(
-          '[contenteditable="true"]'
+          '[contenteditable="true"]',
         );
         if (editorElement) {
           Array.from(editorElement.querySelectorAll("*")).forEach((element) => {
             const existingStyle = element.getAttribute("style") || "";
             element.setAttribute(
               "style",
-              `${existingStyle}; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important`
+              `${existingStyle}; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important`,
             );
           });
         }
@@ -146,6 +150,21 @@ export function ExportToolbarButton(props: DropdownMenuProps) {
     await downloadFile(url, "plate.md");
   };
 
+  const exportToWord = async () => {
+    const blob = await exportToDocx(editor.children, {
+      editorPlugins: [...BaseEditorKit, ...DocxExportKit] as SlatePlugin[],
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "plate.docx";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <DropdownMenu open={open} onOpenChange={setOpen} modal={false} {...props}>
       <DropdownMenuTrigger asChild>
@@ -167,6 +186,9 @@ export function ExportToolbarButton(props: DropdownMenuProps) {
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={exportToMarkdown}>
             Export as Markdown
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={exportToWord}>
+            Export as Word
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

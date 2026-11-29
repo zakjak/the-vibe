@@ -1,13 +1,10 @@
 import * as React from "react";
 
-import type {
-  SlateElementProps,
-  TTableCellElement,
-  TTableElement,
-} from "platejs";
+import type { TTableCellElement, TTableElement } from "platejs";
+import type { SlateElementProps } from "platejs/static";
 
 import { BaseTablePlugin } from "@platejs/table";
-import { SlateElement } from "platejs";
+import { SlateElement } from "platejs/static";
 
 import { cn } from "@/lib/utils/utils";
 
@@ -25,7 +22,10 @@ export function TableElementStatic({
       style={{ paddingLeft: marginLeft }}
     >
       <div className="group/table relative w-fit">
-        <table className="mr-0 ml-px table h-px table-fixed border-collapse">
+        <table
+          className="mr-0 ml-px table h-px table-fixed border-collapse"
+          style={{ borderCollapse: "collapse", width: "100%" }}
+        >
           <tbody className="min-w-full">{children}</tbody>
         </table>
       </div>
@@ -62,22 +62,14 @@ export function TableCellElementStatic({
         element.background ? "bg-(--cellBackground)" : "bg-background",
         isHeader && "text-left font-normal *:m-0",
         "before:size-full",
-        "before:absolute before:box-border before:content-[''] before:select-none",
+        "before:absolute before:box-border before:select-none before:content-['']",
         borders &&
           cn(
-            borders.bottom?.size
-              ? `before:border-b before:border-b-border`
-              : undefined,
-            borders.right?.size
-              ? `before:border-r before:border-r-border`
-              : undefined,
-            borders.left?.size
-              ? `before:border-l before:border-l-border`
-              : undefined,
-            borders.top?.size
-              ? `before:border-t before:border-t-border`
-              : undefined
-          )
+            borders.bottom?.size && "before:border-b before:border-b-border",
+            borders.right?.size && "before:border-r before:border-r-border",
+            borders.left?.size && "before:border-l before:border-l-border",
+            borders.top?.size && "before:border-t before:border-t-border",
+          ),
       )}
       style={
         {
@@ -103,7 +95,7 @@ export function TableCellElementStatic({
 }
 
 export function TableCellHeaderElementStatic(
-  props: SlateElementProps<TTableCellElement>
+  props: SlateElementProps<TTableCellElement>,
 ) {
   return <TableCellElementStatic {...props} isHeader />;
 }

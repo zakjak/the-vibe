@@ -25,13 +25,15 @@ const RelatedArticles = ({ articles }: { articles: Article[] }) => {
                 }/${article.title.replaceAll(" ", "-")}`}
                 className="w-full"
               >
-                <Image
-                  src={article.image}
-                  alt={`${article.title}`}
-                  height={140}
-                  width={140}
-                  className="w-full h-full object-cover rounded-md"
-                />
+                <div className="relative w-full h-60 md:h-50">
+                  <Image
+                    src={article.image}
+                    alt={`${article.title}`}
+                    height={140}
+                    width={140}
+                    className="w-full h-full object-cover rounded-md absolute"
+                  />
+                </div>
               </Link>
             </div>
             <div className="mt-4">
