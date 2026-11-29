@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: number; slug: string }>;
+  params: Promise<{ id: string; slug: string }>;
 }): Promise<Metadata> {
   const { id, slug } = await params;
 
