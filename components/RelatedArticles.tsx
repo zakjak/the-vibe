@@ -44,11 +44,11 @@ const RelatedArticles = ({ articles }: { articles: Article[] }) => {
               >
                 <h2 className="line-clamp-2">{article.title}</h2>
               </Link>
-              <div className="flex items-center gap-2 text-sm text-zinc-400">
-                <span className="font-bold text-xs tracking-wider">
+              <div className="flex items-center gap-2 text-[.6rem] dark:text-zinc-400 mt-1">
+                <span className="font-bold tracking-wider text-red-500">
                   {article?.category?.toUpperCase()}
                 </span>
-                <Separator className="w-0.5 h-3 bg-gray-500" />
+                <Separator className="w-0.5 h-3.5 bg-gray-500" />
                 <span className="flex gap-1 items-center">
                   <Clock width={13} />
                   {calculateTime(article?.date)}

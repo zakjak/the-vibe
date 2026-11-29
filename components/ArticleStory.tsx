@@ -86,11 +86,11 @@ const ArticleStory = ({
         <h1 className="lg:text-3xl lg:font-semibold font-bold md:text-xl text-lg my-2">
           {articleStory?.article[0]?.title}
         </h1>
-        <div className="flex text-[.7rem] items-center gap-1 mb-4">
-          <span className=" font-semibold tracking-wider">
+        <div className="flex text-[.65rem] items-center gap-1 mb-4">
+          <span className="font-semibold tracking-wider text-red-500">
             {articleStory?.article[0]?.category?.toUpperCase()}
           </span>
-          <Separator className="bg-gray-400 h-4 w-0.5" />
+          <Separator className="bg-gray-400 h-3.5 w-0.5" />
           <span>{calculateTime(articleStory?.article[0]?.date)}</span>
         </div>
         <div className="relative w-full h-70 md:h-75 lg:h-92">
