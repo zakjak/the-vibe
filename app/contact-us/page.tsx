@@ -44,8 +44,14 @@ const ContatPage = () => {
         </div>
 
         <div className="w-full dark:bg-zinc-100 bg-gray-200 dark:shadow-gray-800 rounded-lg p-10 shadow-2xl">
-          <div className=" mb-8">
-            <Image src="/favicon.svg" alt="" width={150} height={100} />
+          <div className="mb-8 w-20 h-20 relative">
+            <Image
+              src="/favicon.svg"
+              alt=""
+              className="absolute object-cover"
+              loading="eager"
+              fill
+            />
           </div>
 
           <ContactForm />

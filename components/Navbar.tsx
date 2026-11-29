@@ -78,7 +78,13 @@ const Navbar = () => {
               </h1>
               <h1 className="block md:hidden font-bold text-lg">
                 <Link href="/">
-                  <Image src="/favicon.svg" height={10} width={50} alt="logo" />
+                  <Image
+                    src="/favicon.svg"
+                    loading="eager"
+                    height={10}
+                    width={50}
+                    alt="logo"
+                  />
                 </Link>
               </h1>
             </div>
