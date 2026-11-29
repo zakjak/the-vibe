@@ -9,7 +9,7 @@ const TopSmallCards = ({ article }: { article: Article }) => {
   return (
     <Card className="">
       <Link
-        href={`${process.env.NEXT_PUBLIC_API_URL}/${article.category}/${article.id}/${article.title.replaceAll(
+        href={`${process.env.API_URL}/${article.category}/${article.id}/${article.title.replaceAll(
           " ",
           "-",
         )}`}
@@ -27,7 +27,7 @@ const TopSmallCards = ({ article }: { article: Article }) => {
       </Link>
       <div className="leading-4 mt-1">
         <Link
-          href={`${process.env.NEXT_PUBLIC_API_URL}/${article.category}/${article.id}/${article.title.replaceAll(
+          href={`${process.env.API_URL}/${article.category}/${article.id}/${article.title.replaceAll(
             " ",
             "-",
           )}`}
