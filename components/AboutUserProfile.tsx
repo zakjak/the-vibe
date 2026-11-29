@@ -90,14 +90,14 @@ const AboutUserProfile = ({ user }: { user: User }) => {
   return (
     <div className="grid md:grid-cols-2 p-8 gap-2">
       <div className="relative w-full h-60 md:h-100">
-        <div className="h-full w-full">
+        <div className="h-[70%] w-[70%] relative">
           {user?.image && (
             <Image
               alt=""
               src={imagePreview ? imagePreview : (user?.image as string)}
-              className="rounded-md w-full h-full object-cover"
-              width={240}
-              height={240}
+              className="rounded-full w-full h-full object-cover absolute"
+              fill
+              sizes="(min-width: 808px) 50vw, 100vw"
             />
           )}
         </div>
