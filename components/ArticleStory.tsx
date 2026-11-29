@@ -64,7 +64,8 @@ const ArticleStory = ({
     toggleMark?.some((item) => item.ownerId === session?.user?.id);
 
   const isSavedData =
-    savedArticle?.some((item) => item.ownerId === session?.user?.id) ?? false;
+    Array.isArray(savedArticle) &&
+    savedArticle?.some((item) => item.ownerId === session?.user?.id);
 
   const copyToClipboard = async () => {
     try {
