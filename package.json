@@ -11,6 +11,7 @@
   "dependencies": {
     "@ai-sdk/react": "^4.0.189",
     "@ariakit/react": "^0.4.44",
+    "@auth/core": "^0.41.3",
     "@auth/drizzle-adapter": "^1.11.3",
     "@emoji-mart/data": "^1.2.1",
     "@faker-js/faker": "^10.6.0",
@@ -75,6 +76,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
+    "cn": "^0.5.2",
     "date-fns": "^4.4.0",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
@@ -94,6 +96,7 @@
     "platejs": "^53.5.2",
     "postcss": "^8.5.34",
     "postgres": "^4.1.1",
+    "radix-ui": "^1.8.1",
     "react": "^19.3.1",
     "react-day-picker": "^10.0.2",
     "react-dnd": "^16.0.1",

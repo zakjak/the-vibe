@@ -3,7 +3,7 @@ import { type Value, TrailingBlockPlugin } from "platejs";
 import { type TPlateEditor, useEditorRef } from "platejs/react";
 import { AIKit } from "@/components/TextEditor/plugins/ai-kit";
 import { AlignKit } from "@/components/TextEditor/plugins/align-kit";
-import { AutoformatKit } from "@/components/TextEditor/plugins/autoformat-kit";
+import { AutoformatKit } from "@/components/editor/plugins/autoformat-kit";
 import { BasicBlocksKit } from "@/components/TextEditor/plugins/basic-blocks-kit";
 import { BasicMarksKit } from "@/components/TextEditor/plugins/basic-marks-kit";
 import { BlockMenuKit } from "@/components/TextEditor/plugins/block-menu-kit";
