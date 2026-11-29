@@ -119,7 +119,7 @@ const ArticleDialogContent = ({
   const [inputTagValue, setInputTagValue] = useState("");
   const [imagesPreview, setImagesPreview] = useState<string[]>([]);
 
-  const { data } = useArticle(articleId as number);
+  const { data } = useArticle(articleId !== undefined ? String(articleId) : "");
 
   const { mutate } = useCreateArticle(user?.id);
   const { mutate: mutateEditArticle } = useEditArticle();

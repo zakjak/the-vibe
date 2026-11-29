@@ -5,10 +5,10 @@ import { NextResponse } from "next/server";
 
 export async function GET(
   req: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  const param = await params;
-  const { id } = param;
+  const { id } = await params;
+
   try {
     const savedArticle = await db
       .select()
@@ -17,14 +17,13 @@ export async function GET(
 
     return NextResponse.json(savedArticle);
   } catch (err) {
-    console.log(err);
     return NextResponse.json({ error: "Failed fetching articles" });
   }
 }
 
 export async function PUT(
   req: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
   const res = await req.json();

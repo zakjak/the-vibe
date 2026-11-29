@@ -60,7 +60,7 @@ export async function generateMetadata({
   };
 }
 
-const ArticlePage = async ({ params }: { params: Promise<{ id: number }> }) => {
+const ArticlePage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
 
   return (

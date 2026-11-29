@@ -7,7 +7,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 
-const fetchArticle = async (id: number) => {
+const fetchArticle = async (id: string) => {
   if (!id) return;
 
   await fetch(`/api/articles/article/${id}`, {
@@ -24,7 +24,7 @@ const fetchArticle = async (id: number) => {
   return data;
 };
 
-export const useArticle = (id: number) => {
+export const useArticle = (id: string) => {
   return useQuery({
     queryKey: ["article", id],
     queryFn: () => fetchArticle(id),
@@ -47,7 +47,7 @@ export const useDeleteArticle = () => {
   });
 };
 
-const fetchRelatedArticle = async (category: string, id: number) => {
+const fetchRelatedArticle = async (category: string, id: string) => {
   const res = await fetch(`/api/articles/category/${id}/${category}`);
   if (!res.ok) {
     throw new Error("Network response was not ok");
@@ -55,7 +55,7 @@ const fetchRelatedArticle = async (category: string, id: number) => {
   return res.json();
 };
 
-export const useRelatedArticles = (category: string, id: number) => {
+export const useRelatedArticles = (category: string, id: string) => {
   return useQuery({
     queryKey: ["related-articles", category, id],
     queryFn: () => fetchRelatedArticle(category, id),
