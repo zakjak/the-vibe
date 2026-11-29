@@ -1,7 +1,7 @@
 import ArticleComponent from "@/components/ArticleComponent";
-import { Article } from "@/lib/types/article";
 import { Metadata } from "next";
-import React from "react";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
