@@ -25,38 +25,40 @@ const TopStories = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-6 mt-2">
             {articles?.topPolitics?.length > 0 && (
               <div>
-                <h2 className="text-xl tracking-wider">Politics</h2>
+                <h2 className="text-sm font-bold tracking-wider">Politics</h2>
                 <TopCategoryStories articles={articles?.topPolitics} />
               </div>
             )}
             {articles?.topEntertainment?.length > 0 && (
               <div>
-                <h2 className="text-xl tracking-wider">Entertainment</h2>
+                <h2 className="text-sm font-bold tracking-wider">
+                  Entertainment
+                </h2>
                 <TopCategoryStories articles={articles?.topEntertainment} />
               </div>
             )}
             {articles?.topBusiness?.length > 0 && (
               <div>
-                <h2 className="text-xl tracking-wider">Business</h2>
+                <h2 className="text-sm font-bold tracking-wider">Business</h2>
                 <TopCategoryStories articles={articles?.topBusiness} />
               </div>
             )}
             {articles?.topCulture?.length > 0 && (
               <div>
-                <h2 className="text-xl tracking-wider">Culture</h2>
+                <h2 className="text-sm font-bold  tracking-wider">Culture</h2>
                 <TopCategoryStories articles={articles?.topCulture} />
               </div>
             )}
 
             {articles?.topTechnology?.length > 0 && (
               <div>
-                <h2 className="text-xl tracking-wider">Technology</h2>
+                <h2 className="text-sm font-bold tracking-wider">Technology</h2>
                 <TopCategoryStories articles={articles?.topTechnology} />
               </div>
             )}
             {articles?.topSports?.length > 0 && (
               <div>
-                <h2 className="text-xl tracking-wider">Sports</h2>
+                <h2 className="text-sm font-bold tracking-wider">Sports</h2>
                 <TopCategoryStories articles={articles?.topSports} />
               </div>
             )}

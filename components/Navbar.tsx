@@ -59,19 +59,21 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 dark:bg-black dark:shadow bg-white z-999">
-      <section className="h-14  flex items-center shadow-md">
-        <div className="w-[90%] mx-auto flex justify-between items-center">
+    <nav className="sticky top-0 dark:bg-black dark:shadow bg-white z-999 ">
+      <section className="h-14  flex items-center shadow-md ">
+        <div className="w-[90%] mx-auto flex justify-between items-center lg:max-w-7xl ">
           <div className="flex items-center gap-2 flex-1">
             <div className="">
               <h1 className="hidden md:block font-bold text-lg">
                 <Link href="/">
-                  <Image
-                    src="/favicon.svg"
-                    height={10}
-                    width={50}
-                    alt="The vybe news logo"
-                  />
+                  <div className="relative h-12 w-12">
+                    <Image
+                      className="absolute w-full h-full object-cover"
+                      src="/favicon.svg"
+                      fill
+                      alt="The vybe news logo"
+                    />
+                  </div>
                 </Link>
               </h1>
               <h1 className="block md:hidden font-bold text-lg">

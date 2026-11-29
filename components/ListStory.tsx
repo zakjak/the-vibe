@@ -12,13 +12,13 @@ const ListStory = ({ articles }: { articles: Article[] }) => {
           <Link
             href={`/${story.category}/${story.id}/${story.title.replaceAll(
               " ",
-              "-"
+              "-",
             )}`}
           >
             <h2 className="hover:underline text-[15px]">{story.title}</h2>
           </Link>
-          <div className="flex items-center text-xs gap-2 text-zinc-400">
-            <span className="font-bold tracking-wide">
+          <div className="flex items-center gap-2 text-[.6rem] darl:text-zinc-400">
+            <span className="font-bold tracking-wide text-red-500">
               {story.category.toUpperCase()}
             </span>
             <Separator className="w-0.5 h-4 bg-zinc-400" />

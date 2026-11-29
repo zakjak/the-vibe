@@ -28,8 +28,8 @@ const ArticleComponent = ({ id }: { id: number }) => {
   }
 
   return (
-    <div className="max-w-[80%] lg:w-280 mx-auto">
-      <div className="grid lg:gap-6 gap-4 lg:grid-cols-6 md:grid-cols-5  ">
+    <div className="lg:max-w-7xl mx-auto  w-[85%]">
+      <div className="grid lg:gap-12 gap-4 lg:grid-cols-6 md:grid-cols-5  ">
         {/* Left Section */}
         {data?.article && <ArticleStory articleStory={data} />}
 

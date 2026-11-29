@@ -38,8 +38,8 @@ const TopSmallCards = ({ article }: { article: Article }) => {
           </h3>
         </Link>
 
-        <div className="flex gap-2 items-center text-gray-200 mt-1 text-[.6rem]">
-          <span className="font-semibold">
+        <div className="flex gap-2 font-semibold items-center dark:text-gray-200 mt-1 text-[.6rem]">
+          <span className="text-red-500">
             {article?.category.toUpperCase()}
           </span>
           <Separator className="w-0.5 h-3 bg-zinc-400" />

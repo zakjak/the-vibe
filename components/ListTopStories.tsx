@@ -19,8 +19,8 @@ const ListTopStories = ({ articles }: { articles: Article[] }) => {
               {story.title}
             </h2>
           </Link>
-          <div className="flex gap-2 items-center text-gray-200 text-[.6rem] -mt-1">
-            <span className="font-semibold">
+          <div className="flex gap-2 items-center dark:text-gray-200 text-[.6rem] ">
+            <span className="font-semibold text-red-500">
               {story?.category.toUpperCase()}
             </span>
             <Separator className="w-0.5 h-3 bg-zinc-400" />

@@ -22,10 +22,11 @@ export async function GET(req: Request) {
           date: articles.date,
           title: articles.title,
           category: articles.category,
+          story: articles.story,
         })
         .from(articles)
         .where(
-          and(eq(articles.isDraft, false), eq(articles.category, "politics"))
+          and(eq(articles.isDraft, false), eq(articles.category, "politics")),
         )
         .limit(1)
         .orderBy(desc(articles.date)),
@@ -33,7 +34,7 @@ export async function GET(req: Request) {
         .select()
         .from(articles)
         .where(
-          and(eq(articles.isDraft, false), eq(articles.category, "politics"))
+          and(eq(articles.isDraft, false), eq(articles.category, "politics")),
         )
         .orderBy(desc(articles.date))
         .limit(1)
@@ -49,7 +50,7 @@ export async function GET(req: Request) {
         })
         .from(articles)
         .where(
-          and(eq(articles.isDraft, false), eq(articles.category, "sports"))
+          and(eq(articles.isDraft, false), eq(articles.category, "sports")),
         )
         .orderBy(desc(articles.date))
         .limit(1),
@@ -57,7 +58,7 @@ export async function GET(req: Request) {
         .select()
         .from(articles)
         .where(
-          and(eq(articles.isDraft, false), eq(articles.category, "business"))
+          and(eq(articles.isDraft, false), eq(articles.category, "business")),
         )
         .orderBy(desc(articles.date))
         .limit(1),
@@ -65,7 +66,7 @@ export async function GET(req: Request) {
         .select()
         .from(articles)
         .where(
-          and(eq(articles.isDraft, false), eq(articles.category, "technology"))
+          and(eq(articles.isDraft, false), eq(articles.category, "technology")),
         )
         .orderBy(desc(articles.date))
         .limit(1),
@@ -80,7 +81,7 @@ export async function GET(req: Request) {
         })
         .from(articles)
         .where(
-          and(eq(articles.isDraft, false), eq(articles.category, "culture"))
+          and(eq(articles.isDraft, false), eq(articles.category, "culture")),
         )
         .limit(1),
       db
@@ -94,8 +95,8 @@ export async function GET(req: Request) {
         .where(
           and(
             eq(articles.isDraft, false),
-            eq(articles.category, "entertainment")
-          )
+            eq(articles.category, "entertainment"),
+          ),
         )
         .orderBy(desc(articles.date))
         .limit(1),

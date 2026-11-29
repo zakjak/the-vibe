@@ -136,11 +136,11 @@ const TopCategoryStory = ({ topStory }: { topStory: Article }) => {
               {topStory?.title}
             </h2>
           </Link>
-          <div className="flex items-center gap-2 text-xs text-zinc-400">
-            <span className="font-bold text-xs tracking-wider">
+          <div className="flex items-center gap-2 text-[.6rem] mt-2 dark:text-zinc-300">
+            <span className="font-bold tracking-wider text-red-500">
               {topStory?.category?.toUpperCase()}
             </span>
-            <Separator className="h-4! w-0.5! bg-gray-400" />
+            <Separator className="h-4! w-0.5! bg-gray-300" />
             <span className="font-bold">{calculateTime(topStory?.date)}</span>
           </div>
         </div>
