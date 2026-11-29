@@ -10,7 +10,7 @@ const ListTopStories = ({ articles }: { articles: Article[] }) => {
         <div key={story.id} className="flex flex-col gap-2 mt-2">
           <Separator className="h-0.5 w-full bg-gray-300" />
           <Link
-            href={`/${story.category}/${story.id}/${story.title.replaceAll(
+            href={`${process.env.NEXT_PUBLIC_API_URL}/${story.category}/${story.id}/${story.title.replaceAll(
               " ",
               "-",
             )}`}

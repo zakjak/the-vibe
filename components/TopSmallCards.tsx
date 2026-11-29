@@ -1,7 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Article } from "@/lib/types/article";
 import { calculateTime } from "@/lib/utils/helpers";
-import { plateToHtml } from "@/lib/utils/plateToHtml";
 import { Separator } from "@radix-ui/react-separator";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +9,7 @@ const TopSmallCards = ({ article }: { article: Article }) => {
   return (
     <Card className="">
       <Link
-        href={`/${article.category}/${article.id}/${article.title.replaceAll(
+        href={`${process.env.NEXT_PUBLIC_API_URL}/${article.category}/${article.id}/${article.title.replaceAll(
           " ",
           "-",
         )}`}
@@ -28,7 +27,7 @@ const TopSmallCards = ({ article }: { article: Article }) => {
       </Link>
       <div className="leading-4 mt-1">
         <Link
-          href={`/${article.category}/${article.id}/${article.title.replaceAll(
+          href={`${process.env.NEXT_PUBLIC_API_URL}/${article.category}/${article.id}/${article.title.replaceAll(
             " ",
             "-",
           )}`}
