@@ -23,30 +23,30 @@ const WriterUserProfile = ({
 
   return (
     <>
-      <div className="grid md:grid-cols-2 p-8 gap-2">
+      <div className="md:grid md:grid-cols-3 p-8 gap-2">
         <div className="w-full h-80 md:h-100">
-          <div className="relative  w-full h-full flex items-center justify-center">
+          <div className="relative w-[80%] h-80">
             {userInfo[0]?.image && (
               <Image
                 alt={`${userInfo[0]?.name} Profile Picture`}
                 src={userInfo[0]?.image as string}
-                className="object-cover w-full h-full rounded-md"
-                width={240}
-                height={240}
+                className="absolute object-cover"
+                fill
+                sizes="(min-width: 808px) 50vw, 100vw"
               />
             )}
           </div>
         </div>
-        <div className="flex justify-between">
+        <div className="flex col-span-2 justify-between mt-5 md:mt-0">
           <div className="">
             <div className="flex justify-between">
-              <h1 className="font-semibold tracking-wider mt-2 text-2xl">
+              <h1 className="font-semibold tracking-wider mt-2 text-4xl">
                 {userInfo[0]?.name}
               </h1>
             </div>
             {writerBio && userInfo && (
               <div className="">
-                <h3 className="lg:text-xl text-lg">
+                <h3 className="lg:text-lg text-lg my-4">
                   {writerBio[0]?.bio?.split("\n")[0]}
                 </h3>
 
@@ -57,8 +57,16 @@ const WriterUserProfile = ({
                     <Button>Read Full Bio</Button>
                   </DialogTrigger>
                   <DialogContent className="z-999">
-                    <DialogHeader>
-                      <DialogTitle>About User</DialogTitle>
+                    <DialogHeader className="flex items-center">
+                      <div className="relative h-35 w-35">
+                        <Image
+                          src={userInfo[0]?.image as string}
+                          alt={`${userInfo[0]?.name} profile`}
+                          className="absolute object-cover rounded-full"
+                          fill
+                          sizes="(min-width: 808px) 50vw, 100vw"
+                        />
+                      </div>
                       <DialogDescription className="text-2xl dark:text-white text-zinc-800">
                         {userInfo[0]?.name}
                       </DialogDescription>
