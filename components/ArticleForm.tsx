@@ -9,13 +9,19 @@ import ArticleDialogContent from "./ArticleDialogContent";
 
 const ArticleForm = ({ user }: { user: User }) => {
   const [open, setOpen] = useState(false);
+  const [openEdit, setOpenEdit] = useState(false);
 
   return (
     <Dialog modal={false} onOpenChange={setOpen} open={open}>
       <DialogTrigger asChild>
         <Button className="cursor-pointer">Create Article</Button>
       </DialogTrigger>
-      <ArticleDialogContent user={user} setOpenEdit={setOpen} />
+      <ArticleDialogContent
+        user={user}
+        setOpenEdit={setOpenEdit}
+        openEdit={openEdit}
+        setOpen={setOpen}
+      />
     </Dialog>
   );
 };

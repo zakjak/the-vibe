@@ -17,6 +17,8 @@ const TopStories = () => {
 
   if (isLoading) return <TopStoriesSkeleton />;
 
+  console.log(articles);
+
   return (
     <div className="mt-10">
       {isVisible && (

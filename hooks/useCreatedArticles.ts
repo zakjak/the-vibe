@@ -12,7 +12,7 @@ export const useCreatedArticles = (id: string) => {
     queryKey: ["created-articles", id],
     queryFn: ({ pageParam }) =>
       fetch(
-        `/api/articles/article/saved-articles/created-articles/${id}?page=${pageParam}`
+        `/api/articles/article/saved-articles/created-articles/${id}?page=${pageParam}`,
       ).then((res) => res.json()),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {
@@ -42,7 +42,10 @@ export const useCreateArticle = (userId: string) => {
     mutationFn: (article: Article) => createArticle(article),
 
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["created-articles", userId] });
+      queryClient.invalidateQueries({
+        queryKey: ["created-articles"],
+      });
+      queryClient.invalidateQueries({ queryKey: ["created-news", userId] });
       queryClient.invalidateQueries({ queryKey: ["draft-articles", userId] });
     },
   });
@@ -84,7 +87,7 @@ export const useDraft = (id: string) => {
     queryKey: ["draft-articles", id],
     queryFn: ({ pageParam }) =>
       fetch(`/api/articles/draft/${id}?page=${pageParam}`).then((res) =>
-        res.json()
+        res.json(),
       ),
     enabled: !!id,
     initialPageParam: 1,

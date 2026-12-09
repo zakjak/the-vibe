@@ -41,12 +41,9 @@ import z from "zod";
 import { useArticle } from "@/hooks/useArticle";
 import { Article } from "@/lib/types/article";
 
-const EditorComponent = dynamic(
-  () => import("../components/TextEditor/SlateEditor"),
-  {
-    ssr: false,
-  },
-);
+const EditorComponent = dynamic(() => import("./TextEditor/SlateEditor"), {
+  ssr: false,
+});
 
 export const imageSchema = z.object({
   file: z.union([z.instanceof(File), z.string().url()]),
@@ -105,11 +102,13 @@ const ArticleDialogContent = ({
   openEdit,
   articleId,
   setOpenEdit,
+  setOpen,
 }: {
   user: User;
   openEdit?: boolean;
   articleId?: number;
   setOpenEdit: Dispatch<SetStateAction<boolean>>;
+  setOpen?: Dispatch<SetStateAction<boolean>>;
 }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const inputTagRef = useRef<HTMLInputElement | null>(null);
@@ -141,7 +140,7 @@ const ArticleDialogContent = ({
 
   const convertDbImages = (urls: string[], titles: string[]) => {
     return urls.map((url, i) => ({
-      file: url, // <-- URL, not File
+      file: url,
       title: titles?.[i] || "",
     }));
   };
@@ -232,7 +231,6 @@ const ArticleDialogContent = ({
     isDraft: boolean,
   ) => {
     setIsSubmitting(true);
-
     const formData = new FormData();
 
     if (values.image && values.image instanceof File) {
@@ -250,10 +248,14 @@ const ArticleDialogContent = ({
         method: "POST",
         body: formData,
       });
+      if (!responseUpload.ok) {
+        throw new Error("Upload failed");
+      }
 
-      if (responseUpload) {
-        const resultUploads = await responseUpload.json();
+      const resultUploads = await responseUpload.json();
+      console.log(resultUploads);
 
+      if (resultUploads) {
         if (imagePreview?.startsWith("https")) {
           const images = resultUploads;
 
@@ -276,57 +278,59 @@ const ArticleDialogContent = ({
           if (!openEdit) {
             const {
               title,
+              image,
               imageTitle,
+              tags,
+              authors,
+              story,
+              category,
               imageCredit,
+            } = values;
+
+            const article = {
+              title,
               category,
               tags,
               authors,
               story,
               image,
-            } = values;
-
-            const article = {
-              title,
-              imageCredit,
-              category,
-              tags,
-              authors,
-              story: story,
-              image: image,
               imageTitle,
               images: imagesUrl,
               isDraft,
               imagesTitle,
+              imageCredit,
             };
 
             mutate(article as Article);
+
             form.reset({
               title: "",
-              image: "",
+              image: undefined,
               category: "",
               authors: [],
-              imageCredit: "",
               imageTitle: "",
               story: "",
               tags: [],
               images: [],
+              imageCredit: "",
             });
+
             setIsSubmitting(false);
             setOpenEdit(false);
           } else {
             const {
               title,
               imageTitle,
-              imageCredit,
               category,
               tags,
               authors,
               image,
               story,
+              imageCredit,
             } = values;
+
             const article = {
               title,
-              imageCredit,
               category,
               tags,
               authors,
@@ -337,20 +341,22 @@ const ArticleDialogContent = ({
               isDraft,
               imagesTitle,
               articleId,
+              imageCredit,
             };
+
             mutateEditArticle(article as Article);
             setIsSubmitting(false);
             setOpenEdit(false);
           }
         } else {
-          const image = resultUploads[0].result.variants[1];
+          const image = resultUploads[0].result.variants[0];
 
           const images = resultUploads.slice(1);
 
           const imagesUrl: string[] = [];
 
           for (let i = 0; i < images.length; i++) {
-            imagesUrl.push(images[i].result.variants[1]);
+            imagesUrl.push(images[i].result.variants[0]);
           }
 
           values?.images?.forEach((image) => {
@@ -367,16 +373,15 @@ const ArticleDialogContent = ({
             const {
               title,
               imageTitle,
-              imageCredit,
               category,
               tags,
               authors,
               story,
+              imageCredit,
             } = values;
 
             const article = {
               title,
-              imageCredit,
               category,
               tags,
               authors,
@@ -386,34 +391,36 @@ const ArticleDialogContent = ({
               images: imagesUrl,
               isDraft,
               imagesTitle,
+              imageCredit,
             };
+
             mutate(article);
             form.reset({
               title: "",
               image: "",
               category: "",
               authors: [],
-              imageCredit: "",
               imageTitle: "",
               story: "",
               tags: [],
               images: [],
             });
+
             setIsSubmitting(false);
-            setOpenEdit(false);
+            setOpen?.(false);
           } else {
             const {
               title,
               imageTitle,
-              imageCredit,
               category,
               tags,
               authors,
               story,
+              imageCredit,
             } = values;
+
             const article = {
               title,
-              imageCredit,
               category,
               tags,
               authors,
@@ -424,7 +431,9 @@ const ArticleDialogContent = ({
               isDraft,
               imagesTitle,
               articleId,
+              imageCredit,
             };
+
             mutateEditArticle(article);
             setIsSubmitting(false);
             setOpenEdit(false);
@@ -435,8 +444,10 @@ const ArticleDialogContent = ({
       console.log(error);
       setIsSubmitting(false);
       setOpenEdit(false);
+      setOpen?.(false);
     } finally {
       setIsSubmitting(false);
+      setOpen?.(false);
       setOpenEdit(false);
     }
   };

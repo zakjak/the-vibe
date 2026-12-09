@@ -6,6 +6,8 @@ import { NextResponse } from "next/server";
 export async function POST(req: Request) {
   const body = await req.json();
 
+  console.log(body);
+
   const {
     title,
     image,
@@ -19,6 +21,8 @@ export async function POST(req: Request) {
     category,
     tags,
   } = body;
+
+  console.log(body);
 
   try {
     const response = await db
@@ -37,7 +41,6 @@ export async function POST(req: Request) {
         imagesTitle,
       })
       .returning();
-
     return NextResponse.json(response);
   } catch (err) {
     console.log(err);
