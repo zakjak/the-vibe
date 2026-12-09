@@ -6,9 +6,8 @@ import { Button } from "./ui/button";
 const SocialMediaComponent = ({ data }: { data: SocialProps }) => {
   return (
     <div className="flex items-center gap-2 my-3">
-      <h3>Follow:</h3>
       {data?.fb && (
-        <Link href={data?.fb}>
+        <Link href={data?.fb} target="_blank">
           <Button variant="outline" className="cursor-pointer">
             <FaFacebookF />
           </Button>
@@ -16,7 +15,7 @@ const SocialMediaComponent = ({ data }: { data: SocialProps }) => {
       )}
 
       {data?.twitter && (
-        <Link href={data?.twitter}>
+        <Link href={data?.twitter} target="_blank">
           <Button variant="outline" className="cursor-pointer">
             <FaXTwitter />
           </Button>
@@ -24,7 +23,7 @@ const SocialMediaComponent = ({ data }: { data: SocialProps }) => {
       )}
 
       {data?.linkedIn && (
-        <Link href={data?.linkedIn}>
+        <Link href={data?.linkedIn} target="_blank">
           <Button variant="outline" className="cursor-pointer">
             <FaLinkedinIn />
           </Button>

@@ -86,32 +86,33 @@ const AboutUserProfile = ({ user }: { user: User }) => {
   if (isFetching) {
     return <AboutUserSkeleton />;
   }
-
+  //
+  //
   return (
     <div className="grid md:grid-cols-2 p-8 gap-2">
       <div className="relative w-full h-60 md:h-100">
-        <div className="h-[70%] w-[70%] relative">
-          {user?.image && (
+        {user?.image && (
+          <div className="h-50 w-50 md:h-[70%]  md:w-[70%] relative  mx-auto">
             <Image
               alt=""
               src={imagePreview ? imagePreview : (user?.image as string)}
-              className="rounded-full w-full h-full object-cover absolute"
+              className=" w-full h-full object-fill absolute md:rounded-2xl rounded-full border-3 border-red-50"
               fill
               sizes="(min-width: 808px) 50vw, 100vw"
             />
-          )}
-        </div>
-        <div className="absolute bottom-2 right-2 cursor-pointer bg-black p-2 rounded-full hover:opacity-90">
-          <HiOutlinePencilAlt
-            onClick={handleIconClick}
-            size={25}
-            className="text-white"
-          />
+            <div
+              onClick={handleIconClick}
+              className="text-black p-2 rounded-full border-2 border-zinc-300 absolute bottom-1 right-4 md:bottom-3 bg-white"
+            >
+              <HiOutlinePencilAlt size={25} />
+            </div>
+          </div>
+        )}
+        <div className="absolute bottom-2 hidden right-2 cursor-pointer  p-2 rounded-full hover:opacity-90">
           <Input
             type="file"
             ref={fileInputRef}
             onChange={handleImageChange}
-            className="hidden"
             accept="image/*"
           />
         </div>
@@ -119,20 +120,29 @@ const AboutUserProfile = ({ user }: { user: User }) => {
       <div className="flex justify-between">
         <div className="">
           <div className="flex justify-between">
-            <h1 className="font-semibold tracking-wider mt-2 text-2xl">
+            <h1 className="font-semibold tracking-wider mt-2 text-2xl md:text-xl lg:text-2xl">
               {user?.name}
             </h1>
             <AboutUserProfileInformation userId={user?.id} />
           </div>
           {data && data[0] && (
             <div className="">
-              <h3 className="lg:text-xl text-lg">{data[0]?.postion}</h3>
+              <h3 className="lg:text-xl text-lg font-medium my-1">
+                {data[0]?.postion}
+              </h3>
 
-              {data && <SocialMediaComponent data={data} />}
+              <p className="line-clamp-2 md:line-clamp-3 text-sm">
+                {data[0]?.bio}
+              </p>
 
               <Dialog>
                 <DialogTrigger asChild>
-                  <Button className="cursor-pointer">Read Full Bio</Button>
+                  <Button
+                    variant="ghost"
+                    className="cursor-pointer my-2 hover:bg-zinc-50 font-semibold"
+                  >
+                    Read Full Bio
+                  </Button>
                 </DialogTrigger>
                 <DialogContent className="z-999">
                   <DialogHeader>
@@ -147,6 +157,8 @@ const AboutUserProfile = ({ user }: { user: User }) => {
                   </DialogHeader>
                 </DialogContent>
               </Dialog>
+
+              {data && <SocialMediaComponent data={data[0]} />}
             </div>
           )}
         </div>
