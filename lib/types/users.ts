@@ -8,7 +8,7 @@ export type User = {
   emailVerified?: boolean;
   position?: string;
   bio: string;
-  totalArticles?: number;
+  totalArticles?: number | undefined;
   fb?: string;
   twitter?: string;
   linkedIn?: string;

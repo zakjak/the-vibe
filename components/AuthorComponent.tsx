@@ -36,9 +36,12 @@ const AuthorComponent = ({ page }: { page: string }) => {
             </Link>
 
             <div className="mt-2 col-span-3 flex flex-col items-start gap-2">
-              <span className="text-xs font-semibold border px-2 py-1 rounded-full">
-                {user.position}
-              </span>
+              {user.position && (
+                <span className="text-xs font-semibold border px-2 py-1 rounded-full">
+                  {user.position}
+                </span>
+              )}
+
               <Link
                 href={`/profiles/${slugify(user?.name as string)}/${user?.id}`}
                 className="text-lg lg:text-xl font-bold cursor-pointer hover:underline"
@@ -49,9 +52,8 @@ const AuthorComponent = ({ page }: { page: string }) => {
               <Separator />
               <div className="flex items-center justify-between w-full">
                 <span className="text-sm ">
-                  {user.totalArticles && user.totalArticles > 1
-                    ? `${user.totalArticles} articles`
-                    : `${user.totalArticles} article`}
+                  {(user.totalArticles ?? 0) > 0 &&
+                    `${user.totalArticles} ${user.totalArticles === 1 ? "article" : "articles"}`}
                 </span>
                 <div className="flex gap-2">
                   <Link href={`${user.fb}`} target="_blank">
