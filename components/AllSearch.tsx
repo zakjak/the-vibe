@@ -37,6 +37,15 @@ const AllSearch = ({ page, q }: { page: string; q: string }) => {
     }
   };
   // const texts = JSON.parse(item.story);
+
+  if (articles.length < 1) {
+    return (
+      <h1 className="text-center mt-10 font-semibold">
+        There are no stories here yet. Stay tuned for the latest updates.
+      </h1>
+    );
+  }
+
   return (
     <div className="p-8 mx-auto lg:w-[60%] md:w-[80%]">
       <div className="">

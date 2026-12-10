@@ -15,6 +15,13 @@ const AllPolitics = ({ page }: { page: string }) => {
 
   if (isLoading) return <CategoriesPageSkeleton />;
 
+  if (articles.length < 1)
+    return (
+      <h1 className="text-center mt-10 font-semibold">
+        There are no stories here yet. Stay tuned for the latest updates.
+      </h1>
+    );
+
   return (
     <div className="w-ful pt-6">
       {politics && (

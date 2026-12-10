@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import PaginationComponent from "./PaginationComponent";
 import TopCategoryStory from "./TopCategoryStory";
 import { useSports } from "@/hooks/useSports";
@@ -15,6 +14,14 @@ const AllSports = ({ page }: { page: string }) => {
   const articles: Article[] = sports?.response;
 
   if (isLoading) return <CategoriesPageSkeleton />;
+
+  if (articles.length < 1) {
+    return (
+      <h1 className="text-center mt-10 font-semibold">
+        There are no stories here yet. Stay tuned for the latest updates.
+      </h1>
+    );
+  }
 
   return (
     <div className="w-ful pt-6">

@@ -15,6 +15,14 @@ const AllEntertainment = ({ page }: { page: string }) => {
 
   if (isLoading) return <CategoriesPageSkeleton />;
 
+  if (articles.length < 1) {
+    return (
+      <h1 className="text-center mt-10 font-semibold">
+        There are no stories here yet. Stay tuned for the latest updates.
+      </h1>
+    );
+  }
+
   return (
     <div className="w-full pt-6">
       <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-4 lg:gap-6 lg:w-240 md:w-160 w-[70%] mx-auto">
