@@ -34,6 +34,9 @@ const Footer = () => {
               <Link href="/profiles" className="hover:underline">
                 Profiles
               </Link>
+              <Link href="authors" className="hover:underline">
+                Authors
+              </Link>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6 ">
               <Link href="/politics" className="hover:underline">

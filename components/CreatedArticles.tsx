@@ -8,6 +8,7 @@ const CreatedArticles = ({ ownerId }: { ownerId: string }) => {
   const [visiblePageCount, setVisiblePageCount] = useState(2);
 
   const { ref, inView } = useInView({ threshold: 0 });
+
   const { data, hasNextPage, fetchNextPage, isFetchingNextPage } =
     useCreatedArticles(ownerId);
 

@@ -28,6 +28,7 @@ import { User } from "@/lib/types/users";
 import { Dialog } from "./ui/dialog";
 import { DialogTrigger } from "@radix-ui/react-dialog";
 import { Badge } from "./ui/badge";
+import { CiImageOff } from "react-icons/ci";
 const TopCategoryStory = ({ topStory }: { topStory: Article }) => {
   const [openDelete, setOpenDelete] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);

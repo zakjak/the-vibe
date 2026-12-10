@@ -6,6 +6,12 @@ export type User = {
   isLeader?: boolean | null;
   image?: string | null;
   emailVerified?: boolean;
+  position?: string;
+  bio: string;
+  totalArticles?: number;
+  fb?: string;
+  twitter?: string;
+  linkedIn?: string;
 };
 
 export type Session = {
@@ -14,7 +20,7 @@ export type Session = {
 };
 
 export type UserInfo = {
-  position?: string;
+  postion?: string;
   bio: string;
   twitter?: string;
   fb?: string;

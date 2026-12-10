@@ -1,10 +1,11 @@
+import { articles } from "@/lib/schema/articles";
 import { about, db, users } from "@/lib/schema/schema";
-import { eq } from "drizzle-orm";
+import { arrayContains, count, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
 export async function GET(
   req: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
 
@@ -16,11 +17,14 @@ export async function GET(
 
     const userInfo = await db.select().from(users).where(eq(users.id, id));
 
-    return NextResponse.json({ writerBio, userInfo });
+    const totalArticles = await db
+      .select({ count: count() })
+      .from(articles)
+      .where(arrayContains(articles.authors, [id]));
+
+    return NextResponse.json({ writerBio, userInfo, totalArticles });
   } catch (err) {
     console.log(err);
     return NextResponse.json("Server error");
   }
-
-  return NextResponse.json("");
 }

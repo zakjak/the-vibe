@@ -6,7 +6,7 @@ import ArticleForm from "./ArticleForm";
 
 const SavedArticles = ({ user, userId }: { user: User; userId: string }) => {
   return (
-    <div className="m-6">
+    <div className="m-">
       {user?.id === userId && <ArticleForm user={user} />}
 
       <div className="flex items-center gap-2">

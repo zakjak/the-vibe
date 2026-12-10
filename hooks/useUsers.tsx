@@ -87,7 +87,7 @@ const updateUser = async ({
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      position: userInfo.position,
+      position: userInfo.postion,
       bio: userInfo.bio,
       twitter: userInfo.twitter,
       fb: userInfo.fb,
