@@ -20,11 +20,13 @@ type TextAlign = "start" | "center" | "end" | "justify";
 export const plateToHtml = (
   nodes: SlateNode[],
   images?: string[],
-  titles?: string[]
+  titles?: string[],
 ) => {
   const components: React.ReactNode[] = [];
   let paragraphCount = 0;
   let imageIndex = 0;
+
+  console.log(nodes);
 
   nodes.forEach((node, index) => {
     if (node.text !== undefined) {
@@ -33,7 +35,7 @@ export const plateToHtml = (
       if (node.italic) text = <em>{text}</em>;
       if (node.underline) text = <u>{text}</u>;
       components.push(
-        <React.Fragment key={`text-${index}`}>{text}</React.Fragment>
+        <React.Fragment key={`text-${index}`}>{text}</React.Fragment>,
       );
       return;
     }
@@ -49,11 +51,12 @@ export const plateToHtml = (
             style={{
               lineHeight: node.lineHeight || "normal",
               textAlign: (node.align as TextAlign) || "start",
-              marginTop: "0.6rem",
+              marginTop: "1rem",
+              fontSize: node.fontSize || ".95rem",
             }}
           >
             {children}
-          </p>
+          </p>,
         );
 
         // 🖼️ Add an image after every 2nd paragraph
@@ -68,17 +71,19 @@ export const plateToHtml = (
               key={`img-${imageIndex}`}
               className="relative w-full max-w-3xl mx-auto my-6"
             >
-              <Image
-                src={images[imageIndex]}
-                alt={`Article image ${imageIndex + 1}`}
-                width={800}
-                height={500}
-                className="rounded-lg object-cover"
-              />
+              <div className="relative w-full h-90">
+                <Image
+                  src={images[imageIndex]}
+                  alt={`Article image ${imageIndex + 1}`}
+                  fill
+                  className="rounded-lg object-cover absolute"
+                />
+              </div>
+
               <h3 className="text-xs text-zinc-400 mt-2">
                 {titles[imageIndex]}
               </h3>
-            </div>
+            </div>,
           );
           imageIndex++;
         }
@@ -95,7 +100,7 @@ export const plateToHtml = (
             }}
           >
             {children}
-          </blockquote>
+          </blockquote>,
         );
         break;
 
@@ -113,7 +118,7 @@ export const plateToHtml = (
         break;
       default:
         components.push(
-          <React.Fragment key={`frag-${index}`}>{children}</React.Fragment>
+          <React.Fragment key={`frag-${index}`}>{children}</React.Fragment>,
         );
         break;
     }
