@@ -28,6 +28,8 @@ import {
 } from "./ui/navigation-menu";
 import { notFound } from "next/navigation";
 import { Spinner } from "./ui/spinner";
+import ArticleStoryShareLarge from "./ArticleStoryShareLarge";
+import ArticleStoryShareSmall from "./ArticleStoryShareSmall";
 
 const ArticleStory = ({
   articleStory,
@@ -35,7 +37,6 @@ const ArticleStory = ({
   articleStory: { article: [Article, User[]] };
 }) => {
   const { data: session } = useSession();
-  const [copied, setCopied] = useState(false);
 
   const articleUrl = `${process.env.API_URL}/${
     articleStory?.article[0]?.category
@@ -67,16 +68,6 @@ const ArticleStory = ({
     Array.isArray(savedArticle) &&
     savedArticle?.some((item) => item.ownerId === session?.user?.id);
 
-  const copyToClipboard = async () => {
-    try {
-      await navigator.clipboard.writeText(articleUrl);
-      setCopied(true);
-    } catch (err) {
-      console.error("Failed to copy", err);
-      setCopied(false);
-    }
-  };
-
   if (articleStory?.article[0]?.isDraft && !session?.user?.isAdmin) {
     return notFound();
   }
@@ -87,12 +78,22 @@ const ArticleStory = ({
         <h1 className="lg:text-3xl lg:font-semibold font-bold md:text-xl text-lg my-2">
           {articleStory?.article[0]?.title}
         </h1>
-        <div className="flex text-[.65rem] items-center gap-1 mb-4">
-          <span className="font-semibold tracking-wider text-red-500">
-            {articleStory?.article[0]?.category?.toUpperCase()}
-          </span>
-          <Separator className="bg-gray-400 h-3.5 w-0.5" />
-          <span>{calculateTime(articleStory?.article[0]?.date)}</span>
+        <div className="flex justify-between text-[.65rem] items-center mb-4 mt-6">
+          <div className="flex gap-1">
+            <span className="font-semibold tracking-wider text-red-500">
+              {articleStory?.article[0]?.category?.toUpperCase()}
+            </span>
+            <Separator className="bg-gray-400 h-3.5 w-0.5" />
+            <span>{calculateTime(articleStory?.article[0]?.date)}</span>
+          </div>
+          <ArticleStoryShareSmall
+            shareLinks={shareLinks}
+            articleUrl={articleUrl}
+          />
+          <ArticleStoryShareLarge
+            shareLinks={shareLinks}
+            articleUrl={articleUrl}
+          />
         </div>
         <div className="relative w-full h-70 md:h-75 lg:h-92">
           <Image
@@ -107,12 +108,11 @@ const ArticleStory = ({
 
         <h3 className="text-xs text-zinc-400 mt-2">
           {articleStory?.article[0]?.imageTitle}
+          <span>(Image Source: {articleStory?.article[0]?.imageCredit})</span>
         </h3>
       </div>
       <div className="flex justify-between pt-6">
         <div className="">
-          <h2>Image Source: {articleStory?.article[0]?.imageCredit}</h2>
-
           <div className="flex items-center gap-2">
             <h2 className="">By: </h2>
             <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale ">
@@ -187,53 +187,6 @@ const ArticleStory = ({
           </div>
         </div>
         <div>
-          <Popover>
-            <PopoverTrigger asChild>
-              <span className="flex items-center gap-1 cursor-pointer">
-                <span className="hover:underline">Share:</span> <FaShareAlt />
-              </span>
-            </PopoverTrigger>
-            <PopoverContent className="flex flex-col gap-2">
-              <div className="">
-                {copied ? (
-                  <div className="flex items-center gap-1">
-                    <TiTick /> Copied Link
-                  </div>
-                ) : (
-                  <Button variant="link" onClick={copyToClipboard}>
-                    <FaRegCopy /> Copy Link
-                  </Button>
-                )}
-              </div>
-              <Link
-                className="flex items-center gap-1"
-                href={shareLinks.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Share on Facebook"
-              >
-                <FaFacebookF /> Facebook
-              </Link>
-              <Link
-                className="flex items-center gap-1"
-                href={shareLinks.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Share on X"
-              >
-                <FaXTwitter /> Twitter
-              </Link>
-              <Link
-                className="flex items-center gap-1"
-                href={shareLinks.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Share on LinkedIn"
-              >
-                <FaLinkedinIn /> LinkedIn
-              </Link>
-            </PopoverContent>
-          </Popover>
           {session?.user ? (
             <span
               onClick={() => mutate(articleStory?.article[0]?.id ?? 0)}

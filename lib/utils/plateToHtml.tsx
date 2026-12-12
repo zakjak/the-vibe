@@ -13,6 +13,9 @@ type SlateNode = {
   fontFamily?: string;
   align?: string;
   lineHeight?: string;
+  quote?: string;
+  indent?: number;
+  listStyleType?: string;
 };
 
 type TextAlign = "start" | "center" | "end" | "justify";
@@ -34,6 +37,8 @@ export const plateToHtml = (
       if (node.bold) text = <strong>{text}</strong>;
       if (node.italic) text = <em>{text}</em>;
       if (node.underline) text = <u>{text}</u>;
+      if (node.quote) text = <blockquote>{text}</blockquote>;
+
       components.push(
         <React.Fragment key={`text-${index}`}>{text}</React.Fragment>,
       );
@@ -51,8 +56,10 @@ export const plateToHtml = (
             style={{
               lineHeight: node.lineHeight || "normal",
               textAlign: (node.align as TextAlign) || "start",
-              marginTop: "1rem",
-              fontSize: node.fontSize || ".95rem",
+              marginTop: ".7rem",
+              fontSize: node.children[0].fontSize || ".95rem",
+              textIndent: `${node.indent}rem`,
+              listStyle: `${node.listStyleType}` || "inside",
             }}
           >
             {children}
@@ -94,9 +101,9 @@ export const plateToHtml = (
           <blockquote
             key={`bq-${index}`}
             style={{
-              fontFamily: node.fontFamily || "inherit",
-              fontSize: node.fontSize || "inherit",
-              color: node.color || "inherit",
+              fontFamily: node.children[0].fontFamily || "inherit",
+              fontSize: node.children[0].fontSize || "inherit",
+              color: node.children[0].color || "inherit",
             }}
           >
             {children}
@@ -108,7 +115,14 @@ export const plateToHtml = (
         components.push(<h1 key={`h1-${index}`}>{children}</h1>);
         break;
       case "h2":
-        components.push(<h2 key={`h2-${index}`}>{children}</h2>);
+        components.push(
+          <h2
+            className={`font-bold text-[${node.children[0].fontSize}] mt-4`}
+            key={`h2-${index}`}
+          >
+            {children}
+          </h2>,
+        );
         break;
       case "ul":
         components.push(<ul key={`ul-${index}`}>{children}</ul>);
