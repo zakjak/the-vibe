@@ -114,7 +114,7 @@ const ArticleStory = ({
       <div className="flex justify-between my-4 md:my-6">
         <div className="">
           <div className="flex items-center gap-2">
-            <h2 className="font-semibold">By: </h2>
+            <h2 className="font-semibold text-sm md:text-[1rem]">By: </h2>
             <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale ">
               {articleStory?.article[1]?.map((user) => (
                 <Avatar key={user?.id}>
