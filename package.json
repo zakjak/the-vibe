@@ -18,6 +18,7 @@
     "@hookform/resolvers": "^7.0.9",
     "@lexical/react": "^0.53.0",
     "@next/env": "16.4.6",
+    "@next/third-parties": "^16.5.1",
     "@platejs/ai": "^53.5.3",
     "@platejs/autoformat": "^53.0.0",
     "@platejs/basic-nodes": "^53.0.0",

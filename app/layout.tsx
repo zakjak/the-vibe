@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/theme-provider";
 import AuthProvider from "@/components/providers";
 import QueryClientProvider from "@/components/QueryClientProvider";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,25 +43,6 @@ export default function RootLayout({
       <body
         className={`${roboto.variable} antialiased flex flex-col min-h-screen m-0`}
       >
-        <Script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.GA_TRACKING_ID}`}
-        ></Script>
-        <Script>
-          {`
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', ${process.env.GA_TRACKING_ID});
-  `}
-        </Script>
-        <Script
-          id="usercentrics-cmp"
-          src="https://app.usercentrics.eu/browser-ui/latest/loader.js"
-          data-settings-id={`${process.env.DATA_SETTINGS_ID}`}
-          async
-        ></Script>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -78,6 +59,7 @@ export default function RootLayout({
         </ThemeProvider>
         <Footer />
       </body>
+      <GoogleAnalytics gaId={process.env.GOOGLE_ANALYTICS_ID!} />
     </html>
   );
 }

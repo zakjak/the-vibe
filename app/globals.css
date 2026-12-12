@@ -153,3 +153,6 @@
   }
 }
 
+#CookiebotWidget {
+  display: none !important;
+}
