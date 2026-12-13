@@ -23,6 +23,7 @@ const TopMainStories = () => {
           <LatestStoryBanner article={article?.latestNews[0]} />
         </div>
       )}
+
       {article?.topRightStories && (
         <div className="lg:col-span-2 md:col-span-2  order-3">
           <TopOtherStories articles={article?.topRightStories} />
