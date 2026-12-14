@@ -95,25 +95,24 @@ const ArticleStory = ({
             articleUrl={articleUrl}
           />
         </div>
-        <div className="relative w-full h-70 md:h-75 lg:h-100  rounded-lg overflow-hidden">
+        <div className="relative h-70 md:h-75 lg:h-100xw">
           <Image
             src={articleStory?.article[0]?.image || ""}
             alt=""
             fill
-            className="object-cover blur-2xl scale-110 opacity-10"
+            className="object-cover blur-2xl scale-110 opacity-35 absolute"
             aria-hidden="true"
           />
           <Image
             src={articleStory?.article[0]?.image || ""}
             alt={`${articleStory?.article[0]?.imageTitle}` || "image"}
-            className="w-full h-full object-contain rounded-lg absolute"
+            className="object-contain rounded-lg absolut"
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             loading="eager"
             priority
           />
         </div>
-
         <h3 className="text-xs text-zinc-400 mt-2">
           {articleStory?.article[0]?.imageTitle}
           <span>(Image Source: {articleStory?.article[0]?.imageCredit})</span>
