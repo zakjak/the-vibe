@@ -95,7 +95,7 @@ const ArticleStory = ({
             articleUrl={articleUrl}
           />
         </div>
-        <div className="relative aspect-video w-full">
+        <div className="relative aspect-square">
           <Image
             src={articleStory?.article[0]?.image || ""}
             alt=""
@@ -106,7 +106,7 @@ const ArticleStory = ({
           <Image
             src={articleStory?.article[0]?.image || ""}
             alt={`${articleStory?.article[0]?.imageTitle}` || "image"}
-            className="absolute rounded-lg"
+            className="absolute rounded-lg object-cover"
             fill
             sizes="(min-width: 1024px) 768px, 100vw"
             loading="eager"
