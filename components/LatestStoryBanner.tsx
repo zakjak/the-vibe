@@ -15,11 +15,11 @@ const LatestStoryBanner = ({ article }: { article: Article }) => {
               article?.id
             }/${article?.title.replaceAll(" ", "-")}`}
           >
-            <div className="h-80 w-full relative">
+            <div className="h-80 w-full object relative aspect-video">
               <Image
                 src={article?.image}
                 alt={`${article?.title}`}
-                className="w-full h-full object-cover rounded-xl absolute"
+                className="w-full object-cover rounded-xl absolute aspect-3/2 object-[50%_20%]"
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />

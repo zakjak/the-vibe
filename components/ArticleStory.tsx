@@ -95,20 +95,20 @@ const ArticleStory = ({
             articleUrl={articleUrl}
           />
         </div>
-        <div className="relative h-70 md:h-75 lg:h-100xw">
+        <div className="relative aspect-video w-full">
           <Image
             src={articleStory?.article[0]?.image || ""}
             alt=""
             fill
-            className="object-cover blur-2xl scale-110 opacity-35 absolute"
+            className="object-cover blur-2xl scale-110 opacity-15 absolute"
             aria-hidden="true"
           />
           <Image
             src={articleStory?.article[0]?.image || ""}
             alt={`${articleStory?.article[0]?.imageTitle}` || "image"}
-            className="object-contain rounded-lg absolut"
+            className="absolute rounded-lg"
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="(min-width: 1024px) 768px, 100vw"
             loading="eager"
             priority
           />
