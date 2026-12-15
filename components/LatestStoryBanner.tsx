@@ -15,13 +15,13 @@ const LatestStoryBanner = ({ article }: { article: Article }) => {
               article?.id
             }/${article?.title.replaceAll(" ", "-")}`}
           >
-            <div className="h-80 w-full object relative aspect-video">
+            <div className="relative aspect-video w-full">
               <Image
                 src={article?.image}
                 alt={`${article?.title}`}
-                className="w-full object-cover rounded-xl absolute aspect-3/2 object-[50%_20%]"
+                className="absolute rounded-lg"
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="(min-width: 1024px) 768px, 100vw"
               />
             </div>
           </Link>
@@ -30,17 +30,11 @@ const LatestStoryBanner = ({ article }: { article: Article }) => {
               article?.id
             }/${article?.title.replaceAll(" ", "-")}`}
           >
-            <h2 className="font-bold hover:underline">{article?.title}</h2>
+            <h2 className="font-bold hover:underline text-sm md:text-lg line-clamp-2">
+              {article?.title}
+            </h2>
           </Link>
           <CardFooter className="text-[.6rem] font-semibold dark:text-gray-200 flex flex-col items-start -mt-3 ">
-            <Link
-              href={`/${article?.category}/${
-                article?.id
-              }/${article?.title.replaceAll(" ", "-")}`}
-              className="line-clamp-2 "
-            >
-              {plateToHtml(JSON.parse(article?.story))}
-            </Link>
             <div className="flex items-center gap-2 mt-1">
               <span className=" text-red-500 px-1 rounded-2xl">
                 {article?.category.toUpperCase()}

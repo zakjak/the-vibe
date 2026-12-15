@@ -15,11 +15,11 @@ const TopSmallCards = ({ article }: { article: Article }) => {
         )}`}
       >
         {/* w-full h-72 lg:h-48 md:h-62 */}
-        <div className="w-full lg:h-48 md:h-62 h-60 relative">
+        <div className="relative aspect-video w-full">
           <Image
             src={article.image}
             alt={`${article.title}`}
-            className="w-full h-full object-cover rounded-xl absolute"
+            className="absolute rounded-lg"
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />

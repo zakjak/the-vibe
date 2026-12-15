@@ -51,13 +51,13 @@ const TopCategoryStory = ({ topStory }: { topStory: Article }) => {
               topStory && topStory?.title?.replaceAll(" ", "-")
             }`}
           >
-            <div className="relative w-full h-50">
+            <div className="relative aspect-video w-full">
               <Image
                 src={topStory?.image}
                 alt={`${topStory?.title}`}
-                className=" w-full h-56 object-cover absolute"
+                className="absolute"
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="(min-width: 1024px) 768px, 100vw"
               />
             </div>
           </Link>

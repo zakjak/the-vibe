@@ -29,8 +29,6 @@ export const plateToHtml = (
   let paragraphCount = 0;
   let imageIndex = 0;
 
-  console.log(nodes);
-
   nodes.forEach((node, index) => {
     if (node.text !== undefined) {
       let text: React.ReactNode = node.text;
@@ -57,7 +55,7 @@ export const plateToHtml = (
               lineHeight: node.lineHeight || "normal",
               textAlign: (node.align as TextAlign) || "start",
               marginTop: ".7rem",
-              fontSize: node.children[0].fontSize || ".95rem",
+              fontSize: node.children[0].fontSize || ".10rem",
               textIndent: `${node.indent}rem`,
               listStyle: `${node.listStyleType}` || "inside",
             }}
