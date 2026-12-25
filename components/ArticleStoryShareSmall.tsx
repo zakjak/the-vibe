@@ -39,8 +39,11 @@ const ArticleStoryShareSmall = ({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <span className="flex md:hidden items-center gap-1 cursor-pointer">
-          <span className="hover:underline">Share:</span> <FaShareAlt />
+        <span className="flex md:hidden h-full items-center justify-start gap-1 cursor-pointer">
+          <span className="hover:underline mt-2 flex items-center">Share:</span>{" "}
+          <span className="bg-red-5 h-full mt-2">
+            <FaShareAlt size={12} />
+          </span>
         </span>
       </PopoverTrigger>
       <PopoverContent className="flex flex-col gap-2">

@@ -71,8 +71,8 @@ const ArticleStory = ({
         <h1 className="lg:text-3xl lg:font-semibold font-bold md:text-xl text-lg my-2">
           {articleStory?.article[0]?.title}
         </h1>
-        <div className="flex justify-between text-[.65rem] items-center mb-4 mt-6">
-          <div className="flex gap-1">
+        <div className="md:flex justify-between text-[.65rem] items-center mb-4 mt-6">
+          <div className="flex flex-col lg:flex-row md:flex gap-1">
             {articleStory?.article[0]?.subCategory ? (
               <span className="font-semibold tracking-wider text-red-500">
                 {articleStory?.article[0]?.subCategory?.toUpperCase()}
@@ -82,11 +82,12 @@ const ArticleStory = ({
                 {articleStory?.article[0]?.category?.toUpperCase()}
               </span>
             )}
-
-            <Separator className="bg-gray-400 h-3.5 w-0.5" />
-            <span>{calculateTime(articleStory?.article[0]?.date)}</span>
-            <Separator className="bg-gray-400 h-3.5 w-0.5" />
-            <span>{articleStory?.article[0]?.minRead} min read</span>
+            <div className="flex items-center gap-2">
+              <Separator className="bg-gray-400 h-3.5 w-0.5 hidden lg:block" />
+              <span>{calculateTime(articleStory?.article[0]?.date)}</span>
+              <Separator className="bg-gray-400 h-3.5 w-0.5 " />
+              <span>{articleStory?.article[0]?.minRead} min read</span>
+            </div>
           </div>
           <ArticleStoryShareSmall
             shareLinks={shareLinks}
