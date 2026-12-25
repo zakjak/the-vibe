@@ -2,19 +2,12 @@
 import { calculateTime, slugify } from "@/lib/utils/helpers";
 import { Separator } from "@radix-ui/react-separator";
 import Image from "next/image";
-import { FaShareAlt } from "react-icons/fa";
 import { FaBookmark } from "react-icons/fa";
 import { FaRegBookmark } from "react-icons/fa6";
 import { plateToHtml } from "@/lib/utils/plateToHtml";
 import { Article } from "@/lib/types/article";
 import { useSavedArticle, useToggleBookmark } from "@/hooks/useBookmarks";
 import { useSession } from "next-auth/react";
-import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
-import { Button } from "./ui/button";
-import { FaRegCopy, FaXTwitter } from "react-icons/fa6";
-import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
-import { useState } from "react";
-import { TiTick } from "react-icons/ti";
 import Link from "next/link";
 import { User } from "@/lib/types/users";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
@@ -80,11 +73,20 @@ const ArticleStory = ({
         </h1>
         <div className="flex justify-between text-[.65rem] items-center mb-4 mt-6">
           <div className="flex gap-1">
-            <span className="font-semibold tracking-wider text-red-500">
-              {articleStory?.article[0]?.category?.toUpperCase()}
-            </span>
+            {articleStory?.article[0]?.subCategory ? (
+              <span className="font-semibold tracking-wider text-red-500">
+                {articleStory?.article[0]?.subCategory?.toUpperCase()}
+              </span>
+            ) : (
+              <span className="font-semibold tracking-wider text-red-500">
+                {articleStory?.article[0]?.category?.toUpperCase()}
+              </span>
+            )}
+
             <Separator className="bg-gray-400 h-3.5 w-0.5" />
             <span>{calculateTime(articleStory?.article[0]?.date)}</span>
+            <Separator className="bg-gray-400 h-3.5 w-0.5" />
+            <span>{articleStory?.article[0]?.minRead} min read</span>
           </div>
           <ArticleStoryShareSmall
             shareLinks={shareLinks}
@@ -96,13 +98,6 @@ const ArticleStory = ({
           />
         </div>
         <div className="relative aspect-square">
-          <Image
-            src={articleStory?.article[0]?.image || ""}
-            alt=""
-            fill
-            className="object-cover blur-2xl scale-110 opacity-15 absolute"
-            aria-hidden="true"
-          />
           <Image
             src={articleStory?.article[0]?.image || ""}
             alt={`${articleStory?.article[0]?.imageTitle}` || "image"}
@@ -121,7 +116,7 @@ const ArticleStory = ({
       <div className="flex justify-between my-4 md:my-6">
         <div className="">
           <div className="flex items-center gap-2">
-            <h2 className="font-semibold text-sm md:text-[1rem]">By: </h2>
+            <h2 className="font-semibold text-sm md:text-[1rem]">By </h2>
             <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale ">
               {articleStory?.article[1]?.map((user) => (
                 <Avatar key={user?.id}>

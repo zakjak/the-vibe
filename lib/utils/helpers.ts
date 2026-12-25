@@ -18,10 +18,8 @@ export const calculateTime = (date?: string) => {
     return `${Math.floor(duration.asMinutes())} minutes ago`;
   if (duration.asHours() < 24)
     return `${Math.floor(duration.asHours())} hours ago`;
-  if (duration.asDays() < 30)
-    return `${Math.floor(duration.asDays())} days ago`;
 
-  return then.format("D MMM YYYY");
+  return then.format("D MMMM YYYY");
 };
 
 export const nameFallback = (name: string) => {
@@ -37,7 +35,7 @@ export const slugify = (username: string) => {
 export function getPaginationRange(
   current: number,
   totalPages: number,
-  delta: number = 1
+  delta: number = 1,
 ) {
   const range: (number | string)[] = [];
   const left = Math.max(2, current - delta);

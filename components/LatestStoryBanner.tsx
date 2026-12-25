@@ -1,7 +1,6 @@
 import { Card, CardFooter } from "@/components/ui/card";
 import { Article } from "@/lib/types/article";
 import { calculateTime } from "@/lib/utils/helpers";
-import { plateToHtml } from "@/lib/utils/plateToHtml";
 import { Separator } from "@radix-ui/react-separator";
 import Image from "next/image";
 import Link from "next/link";

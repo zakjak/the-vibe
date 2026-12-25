@@ -62,6 +62,8 @@ export async function PATCH(req: Request) {
     category,
     tags,
     articleId,
+    minRead,
+    subCategory,
   } = body;
 
   try {
@@ -79,6 +81,8 @@ export async function PATCH(req: Request) {
         isDraft,
         category,
         tags,
+        minRead,
+        subCategory,
       })
       .where(eq(articles.id, articleId))
       .returning();

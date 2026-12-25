@@ -14,6 +14,8 @@ export type Article = {
   isDraft: boolean;
   imagesTitle: string[];
   tags: string[];
+  minRead: string;
+  subCategory: string;
   disclaimer?: string;
 };
 

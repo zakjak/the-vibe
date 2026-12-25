@@ -90,6 +90,8 @@ const formSchema = z.object({
       },
       { message: "Invalid content format" },
     ),
+  subCategory: z.string(),
+  minRead: z.string(),
   tags: z.array(z.string()).nonempty(),
   images: z.array(imageSchema).optional(),
   authors: z.array(z.string()).min(1, "Select at least one author"),
@@ -134,6 +136,8 @@ const ArticleDialogContent = ({
       story: "",
       tags: [],
       images: [],
+      minRead: "",
+      subCategory: "",
       authors: [],
     },
   });
@@ -285,6 +289,8 @@ const ArticleDialogContent = ({
               story,
               category,
               imageCredit,
+              minRead,
+              subCategory,
             } = values;
 
             const article = {
@@ -299,6 +305,8 @@ const ArticleDialogContent = ({
               isDraft,
               imagesTitle,
               imageCredit,
+              minRead,
+              subCategory,
             };
 
             mutate(article as Article);
@@ -313,6 +321,8 @@ const ArticleDialogContent = ({
               tags: [],
               images: [],
               imageCredit: "",
+              subCategory: "",
+              minRead: "",
             });
 
             setIsSubmitting(false);
@@ -327,6 +337,8 @@ const ArticleDialogContent = ({
               image,
               story,
               imageCredit,
+              subCategory,
+              minRead,
             } = values;
 
             const article = {
@@ -342,6 +354,8 @@ const ArticleDialogContent = ({
               imagesTitle,
               articleId,
               imageCredit,
+              minRead,
+              subCategory,
             };
 
             mutateEditArticle(article as Article);
@@ -378,6 +392,8 @@ const ArticleDialogContent = ({
               authors,
               story,
               imageCredit,
+              subCategory,
+              minRead,
             } = values;
 
             const article = {
@@ -392,6 +408,8 @@ const ArticleDialogContent = ({
               isDraft,
               imagesTitle,
               imageCredit,
+              minRead,
+              subCategory,
             };
 
             mutate(article);
@@ -404,6 +422,8 @@ const ArticleDialogContent = ({
               story: "",
               tags: [],
               images: [],
+              subCategory,
+              minRead,
             });
 
             setIsSubmitting(false);
@@ -417,6 +437,8 @@ const ArticleDialogContent = ({
               authors,
               story,
               imageCredit,
+              subCategory,
+              minRead,
             } = values;
 
             const article = {
@@ -432,6 +454,8 @@ const ArticleDialogContent = ({
               imagesTitle,
               articleId,
               imageCredit,
+              minRead,
+              subCategory,
             };
 
             mutateEditArticle(article);
@@ -575,6 +599,42 @@ const ArticleDialogContent = ({
                     </SelectContent>
                   </Select>
                   <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="subCategory"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Sub Category:</FormLabel>
+                  <FormControl>
+                    <Input
+                      id="sub_category-input"
+                      {...form.register("title")}
+                      placeholder="Sub Category eg. economy"
+                      {...field}
+                      className="w-full truncate"
+                    />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="minRead"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Minutes it takes to read:</FormLabel>
+                  <FormControl>
+                    <Input
+                      id="min_read-input"
+                      {...form.register("title")}
+                      placeholder="minutes eg 5"
+                      {...field}
+                      className="w-full truncate"
+                    />
+                  </FormControl>
                 </FormItem>
               )}
             />
