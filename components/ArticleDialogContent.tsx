@@ -50,6 +50,11 @@ export const imageSchema = z.object({
   title: z.string().min(1, "Title required"),
 });
 
+export const contributorSchema = z.object({
+  name: z.string(),
+  title: z.string(),
+});
+
 const formSchema = z.object({
   title: z
     .string()
@@ -95,6 +100,7 @@ const formSchema = z.object({
   tags: z.array(z.string()).nonempty(),
   images: z.array(imageSchema).optional(),
   authors: z.array(z.string()).min(1, "Select at least one author"),
+  contributors: z.array(contributorSchema),
 });
 
 export type ArticleFormData = z.infer<typeof formSchema>;
@@ -139,7 +145,17 @@ const ArticleDialogContent = ({
       minRead: "",
       subCategory: "",
       authors: [],
+      contributors: [],
     },
+  });
+
+  const {
+    fields: contributorFields,
+    append: appendContributor,
+    remove: removeContributor,
+  } = useFieldArray({
+    control: form.control,
+    name: "contributors",
   });
 
   const convertDbImages = (urls: string[], titles: string[]) => {
@@ -257,7 +273,6 @@ const ArticleDialogContent = ({
       }
 
       const resultUploads = await responseUpload.json();
-      console.log(resultUploads);
 
       if (resultUploads) {
         if (imagePreview?.startsWith("https")) {
@@ -291,6 +306,7 @@ const ArticleDialogContent = ({
               imageCredit,
               minRead,
               subCategory,
+              contributors,
             } = values;
 
             const article = {
@@ -307,6 +323,7 @@ const ArticleDialogContent = ({
               imageCredit,
               minRead,
               subCategory,
+              contributors,
             };
 
             mutate(article as Article);
@@ -323,6 +340,7 @@ const ArticleDialogContent = ({
               imageCredit: "",
               subCategory: "",
               minRead: "",
+              contributors: [],
             });
 
             setIsSubmitting(false);
@@ -339,6 +357,7 @@ const ArticleDialogContent = ({
               imageCredit,
               subCategory,
               minRead,
+              contributors,
             } = values;
 
             const article = {
@@ -356,6 +375,7 @@ const ArticleDialogContent = ({
               imageCredit,
               minRead,
               subCategory,
+              contributors,
             };
 
             mutateEditArticle(article as Article);
@@ -394,6 +414,7 @@ const ArticleDialogContent = ({
               imageCredit,
               subCategory,
               minRead,
+              contributors,
             } = values;
 
             const article = {
@@ -410,6 +431,7 @@ const ArticleDialogContent = ({
               imageCredit,
               minRead,
               subCategory,
+              contributors,
             };
 
             mutate(article);
@@ -424,6 +446,7 @@ const ArticleDialogContent = ({
               images: [],
               subCategory,
               minRead,
+              contributors: [],
             });
 
             setIsSubmitting(false);
@@ -439,6 +462,7 @@ const ArticleDialogContent = ({
               imageCredit,
               subCategory,
               minRead,
+              contributors,
             } = values;
 
             const article = {
@@ -456,6 +480,7 @@ const ArticleDialogContent = ({
               imageCredit,
               minRead,
               subCategory,
+              contributors,
             };
 
             mutateEditArticle(article);
@@ -821,6 +846,90 @@ const ArticleDialogContent = ({
                 </Command>
               )}
             />
+
+            {/* Contributors Section */}
+            <div className="mt-2">
+              <div className="flex flex-col items-start gap-4">
+                <div className="flex flex-col items-start gap-4">
+                  <h3 className="text-lg font-semibold">
+                    Article Contributors
+                  </h3>
+                  <p>Add other people ho contributed to this article.</p>
+                </div>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => appendContributor({ name: "", title: "" })}
+                >
+                  + Add Contributor
+                </Button>
+              </div>
+              {contributorFields.length === 0 && (
+                <div className="rounded-lg border border-dashed p-6 text-center">
+                  <p className="text-sm text-muted-foreground">
+                    No additional contributors added.
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Your primary author will appear automatically.
+                  </p>
+                </div>
+              )}
+
+              {contributorFields.map((field, index) => (
+                <div key={field.id} className="mt-4">
+                  <div className="flex flex-col items-start gap-2">
+                    <h4 className="text-lg font-medium">
+                      Contributor {index + 1}
+                    </h4>
+                  </div>
+
+                  <FormField
+                    control={form.control}
+                    name={`contributors.${index}.name`}
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="mt-4">Full Name</FormLabel>
+                        <FormControl>
+                          <Input
+                            className="mt-2"
+                            placeholder="e.g. John Doe"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name={`contributors.${index}.title`}
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="mt-4 font-semibold">
+                          Professional Title
+                        </FormLabel>
+                        <FormControl className="mt-2">
+                          <Input placeholder="e.g. Senior Editor" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="text-red-700 font-semibold text-lg mt-2 hover:text-red-600 cursor-pointer"
+                    onClick={() => removeContributor(index)}
+                  >
+                    Remove contributor {index + 1}
+                  </Button>
+                </div>
+              ))}
+            </div>
           </div>
           <div className="flex gap-2">
             <Button
