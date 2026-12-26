@@ -1,4 +1,4 @@
-import { pgTable, foreignKey, unique, text, integer, boolean, timestamp, uuid, varchar, serial } from "drizzle-orm/pg-core"
+import { pgTable, foreignKey, unique, text, integer, boolean, timestamp, uuid, serial, varchar, jsonb } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 
 
@@ -80,26 +80,6 @@ export const about = pgTable("about", {
 	ownerId: uuid("owner_id"),
 });
 
-export const articles = pgTable("articles", {
-	id: integer().primaryKey().generatedAlwaysAsIdentity({ name: "articles_id_seq", startWith: 1, increment: 1, minValue: 1, maxValue: 2147483647, cache: 1 }),
-	title: varchar({ length: 250 }),
-	image: text().notNull(),
-	imageTitle: text("image_title"),
-	category: varchar({ length: 100 }),
-	date: timestamp({ mode: 'string' }).defaultNow().notNull(),
-	imageCredit: varchar({ length: 250 }).notNull(),
-	isDraft: boolean("is_draft"),
-	story: text().notNull(),
-	tags: text().array().default([""]),
-	images: text().array().default([""]),
-	imagesTitle: text("images_title").array().default([""]),
-	authorsId: uuid("authors_id").array().default([""]),
-	views: integer().default(0),
-	disclaimer: text().default('The views and opinions expressed in this article are those of the author and do not reflect position of The Vybe News. The Vybe News will not assume any responsibility for errors, omissions, or results obtained from the use of this content.'),
-	subCategory: text("sub_category"),
-	minRead: text("min_read"),
-});
-
 export const commentVotes = pgTable("comment_votes", {
 	id: serial().primaryKey().notNull(),
 	commentId: integer("comment_id").notNull(),
@@ -123,6 +103,27 @@ export const readlist = pgTable("readlist", {
 	id: serial().primaryKey().notNull(),
 	ownerId: uuid("owner_id"),
 	articleId: integer(),
+});
+
+export const articles = pgTable("articles", {
+	id: integer().primaryKey().generatedAlwaysAsIdentity({ name: "articles_id_seq", startWith: 1, increment: 1, minValue: 1, maxValue: 2147483647, cache: 1 }),
+	title: varchar({ length: 250 }),
+	image: text().notNull(),
+	imageTitle: text("image_title"),
+	category: varchar({ length: 100 }),
+	date: timestamp({ mode: 'string' }).defaultNow().notNull(),
+	imageCredit: varchar({ length: 250 }).notNull(),
+	isDraft: boolean("is_draft"),
+	story: text().notNull(),
+	tags: text().array().default([""]),
+	images: text().array().default([""]),
+	imagesTitle: text("images_title").array().default([""]),
+	authorsId: uuid("authors_id").array().default([""]),
+	views: integer().default(0),
+	disclaimer: text().default('The views and opinions expressed in this article are those of the author and do not reflect position of The Vybe News. The Vybe News will not assume any responsibility for errors, omissions, or results obtained from the use of this content.'),
+	subCategory: text("sub_category"),
+	minRead: text("min_read"),
+	contributors: jsonb().default([]),
 });
 
 export const emails = pgTable("emails", {

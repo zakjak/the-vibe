@@ -2,7 +2,7 @@
 import { calculateTime, slugify } from "@/lib/utils/helpers";
 import { Separator } from "@radix-ui/react-separator";
 import Image from "next/image";
-import { FaBookmark } from "react-icons/fa";
+import { FaBookmark, FaUsers } from "react-icons/fa";
 import { FaRegBookmark } from "react-icons/fa6";
 import { plateToHtml } from "@/lib/utils/plateToHtml";
 import { Article } from "@/lib/types/article";
@@ -115,7 +115,7 @@ const ArticleStory = ({
         </h3>
       </div>
       <div className="flex justify-between my-4 md:my-6">
-        <div className="">
+        <div className="flex flex-col gap-3 w-full">
           <div className="flex items-center gap-2">
             <h2 className="font-semibold text-sm md:text-[1rem]">By </h2>
             <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale ">
@@ -185,6 +185,39 @@ const ArticleStory = ({
                     </NavigationMenuList>
                   </NavigationMenuList>
                 </NavigationMenu>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-col gap-2 mt-3 border w-full p-4 rounded-lg shadow-md">
+            <div className="flex gap-2">
+              <FaUsers size={35} className="text-red-700" />
+              <div className="">
+                <h1 className="font-bold tracking-wide text-lg">
+                  Contributors:
+                </h1>
+                <p className="text-xs">This article was contributed to by:</p>
+              </div>
+            </div>
+
+            <div className="lg:flex gap-4 mt-2 justify-between">
+              {articleStory?.article[0]?.contributors?.map(
+                (contributor, index) => (
+                  <div
+                    key={`${contributor.name}-${index}`}
+                    className="lg:flex gap-2 justify-between w-full mt-2 lg:mt-0"
+                  >
+                    {index > 0 && (
+                      <Separator className="w-[.1rem] h-full bg-black" />
+                    )}
+
+                    <div className="flex flex-col">
+                      <span className="text-lg font-semibold">
+                        {contributor.name}
+                      </span>
+                      <span className="text-xs">{contributor.title}</span>
+                    </div>
+                  </div>
+                ),
               )}
             </div>
           </div>

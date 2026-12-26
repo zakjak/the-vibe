@@ -1,5 +1,10 @@
 import { User } from "./users";
 
+export type Contributor = {
+  name: string;
+  title: string;
+};
+
 export type Article = {
   id?: number;
   title: string;
@@ -17,6 +22,7 @@ export type Article = {
   minRead: string;
   subCategory: string;
   disclaimer?: string;
+  contributors: Contributor[];
 };
 
 export type Articles = {

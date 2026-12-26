@@ -167,7 +167,7 @@ const ArticleDialogContent = ({
 
   useEffect(() => {
     if (openEdit && data?.article[0]) {
-      const article = data.article[0];
+      const article: Article = data.article[0];
 
       const dbImages = convertDbImages(article.images, article.imagesTitle);
 
@@ -188,6 +188,7 @@ const ArticleDialogContent = ({
         story: "",
         tags: [],
         images: [],
+        contributors: [],
       });
     }
   }, [openEdit, data, form]);
@@ -196,6 +197,8 @@ const ArticleDialogContent = ({
     form.setValue("image", null);
     setImagePreview(null);
   };
+
+  console.log(data?.article[0]);
 
   const categories = [
     "politics",
@@ -250,6 +253,7 @@ const ArticleDialogContent = ({
     values: z.infer<typeof formSchema>,
     isDraft: boolean,
   ) => {
+    console.log(values);
     setIsSubmitting(true);
     const formData = new FormData();
 

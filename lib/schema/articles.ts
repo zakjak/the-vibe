@@ -2,6 +2,7 @@ import { pgTable as table } from "drizzle-orm/pg-core";
 import { relations, sql } from "drizzle-orm";
 import * as t from "drizzle-orm/pg-core";
 import { users } from "./schema";
+import { Contributor } from "../types/article";
 
 export const articles = table(
   "articles",
@@ -35,6 +36,7 @@ export const articles = table(
       .default(sql`'{}'::uuid[]`)
       .references(() => users.id),
     views: t.integer().default(0),
+    contributors: t.jsonb().$type<Contributor[]>().default([]),
     disclaimer: t
       .text()
       .default(

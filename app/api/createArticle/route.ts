@@ -18,9 +18,8 @@ export async function POST(req: Request) {
     isDraft,
     category,
     tags,
+    contributors,
   } = body;
-
-  console.log(body);
 
   try {
     const response = await db
@@ -37,6 +36,7 @@ export async function POST(req: Request) {
         isDraft,
         authorsId: authors,
         imagesTitle,
+        contributors,
       })
       .returning();
     return NextResponse.json(response);
@@ -64,6 +64,7 @@ export async function PATCH(req: Request) {
     articleId,
     minRead,
     subCategory,
+    contributors,
   } = body;
 
   try {
@@ -83,6 +84,7 @@ export async function PATCH(req: Request) {
         tags,
         minRead,
         subCategory,
+        contributors,
       })
       .where(eq(articles.id, articleId))
       .returning();
