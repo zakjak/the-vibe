@@ -199,12 +199,12 @@ const ArticleStory = ({
               </div>
             </div>
 
-            <div className="lg:flex gap-4 mt-2 justify-between">
+            <div className="lg:flex gap-4 mt-2">
               {articleStory?.article[0]?.contributors?.map(
                 (contributor, index) => (
                   <div
                     key={`${contributor.name}-${index}`}
-                    className="lg:flex gap-2 justify-between w-full mt-2 lg:mt-0"
+                    className="lg:flex gap-4 w-full mt-2 lg:mt-0"
                   >
                     {index > 0 && (
                       <Separator className="w-[.1rem] h-full bg-black" />
