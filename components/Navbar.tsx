@@ -52,6 +52,10 @@ const Navbar = () => {
       name: "Culture",
       href: "/culture",
     },
+    {
+      name: "Science",
+      href: "/science",
+    },
   ];
 
   const handleSearch = (data: string) => {

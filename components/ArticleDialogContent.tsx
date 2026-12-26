@@ -207,6 +207,7 @@ const ArticleDialogContent = ({
     "business",
     "technology",
     "culture",
+    "science",
   ];
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
