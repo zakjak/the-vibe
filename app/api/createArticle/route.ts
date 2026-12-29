@@ -19,6 +19,7 @@ export async function POST(req: Request) {
     category,
     tags,
     contributors,
+    isOwner,
   } = body;
 
   try {
@@ -37,6 +38,7 @@ export async function POST(req: Request) {
         authorsId: authors,
         imagesTitle,
         contributors,
+        isOwner,
       })
       .returning();
     return NextResponse.json(response);
@@ -65,6 +67,7 @@ export async function PATCH(req: Request) {
     minRead,
     subCategory,
     contributors,
+    isOwner,
   } = body;
 
   try {
@@ -85,9 +88,12 @@ export async function PATCH(req: Request) {
         minRead,
         subCategory,
         contributors,
+        isOwner,
       })
       .where(eq(articles.id, articleId))
       .returning();
+
+    console.log(response);
 
     return NextResponse.json(response);
   } catch (err) {

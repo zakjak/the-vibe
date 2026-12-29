@@ -40,6 +40,8 @@ import { User } from "@/lib/types/users";
 import z from "zod";
 import { useArticle } from "@/hooks/useArticle";
 import { Article } from "@/lib/types/article";
+import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
+import { fa } from "@faker-js/faker";
 
 const EditorComponent = dynamic(() => import("./TextEditor/SlateEditor"), {
   ssr: false,
@@ -101,6 +103,7 @@ const formSchema = z.object({
   images: z.array(imageSchema).optional(),
   authors: z.array(z.string()).min(1, "Select at least one author"),
   contributors: z.array(contributorSchema),
+  isOwner: z.boolean(),
 });
 
 export type ArticleFormData = z.infer<typeof formSchema>;
@@ -146,6 +149,7 @@ const ArticleDialogContent = ({
       subCategory: "",
       authors: [],
       contributors: [],
+      isOwner: false,
     },
   });
 
@@ -189,6 +193,7 @@ const ArticleDialogContent = ({
         tags: [],
         images: [],
         contributors: [],
+        isOwner: false,
       });
     }
   }, [openEdit, data, form]);
@@ -197,8 +202,6 @@ const ArticleDialogContent = ({
     form.setValue("image", null);
     setImagePreview(null);
   };
-
-  console.log(data?.article[0]);
 
   const categories = [
     "politics",
@@ -312,6 +315,7 @@ const ArticleDialogContent = ({
               minRead,
               subCategory,
               contributors,
+              isOwner,
             } = values;
 
             const article = {
@@ -329,6 +333,7 @@ const ArticleDialogContent = ({
               minRead,
               subCategory,
               contributors,
+              isOwner,
             };
 
             mutate(article as Article);
@@ -346,6 +351,7 @@ const ArticleDialogContent = ({
               subCategory: "",
               minRead: "",
               contributors: [],
+              isOwner,
             });
 
             setIsSubmitting(false);
@@ -363,6 +369,7 @@ const ArticleDialogContent = ({
               subCategory,
               minRead,
               contributors,
+              isOwner,
             } = values;
 
             const article = {
@@ -381,6 +388,7 @@ const ArticleDialogContent = ({
               minRead,
               subCategory,
               contributors,
+              isOwner,
             };
 
             mutateEditArticle(article as Article);
@@ -420,6 +428,7 @@ const ArticleDialogContent = ({
               subCategory,
               minRead,
               contributors,
+              isOwner,
             } = values;
 
             const article = {
@@ -437,6 +446,7 @@ const ArticleDialogContent = ({
               minRead,
               subCategory,
               contributors,
+              isOwner,
             };
 
             mutate(article);
@@ -452,6 +462,7 @@ const ArticleDialogContent = ({
               subCategory,
               minRead,
               contributors: [],
+              isOwner: false,
             });
 
             setIsSubmitting(false);
@@ -468,6 +479,7 @@ const ArticleDialogContent = ({
               subCategory,
               minRead,
               contributors,
+              isOwner,
             } = values;
 
             const article = {
@@ -486,6 +498,7 @@ const ArticleDialogContent = ({
               minRead,
               subCategory,
               contributors,
+              isOwner,
             };
 
             mutateEditArticle(article);
@@ -695,7 +708,39 @@ const ArticleDialogContent = ({
                 </FormItem>
               )}
             />
-            <FormItem>
+
+            <Controller
+              control={form.control}
+              name="isOwner"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Are you the owner?</FormLabel>
+                  <RadioGroup
+                    value={field.value ? "true" : "false"}
+                    onValueChange={(val) => field.onChange(val === "true")}
+                    className="curcor-pointer flex flex-col gap-6"
+                  >
+                    <FormItem className="flex">
+                      <FormControl className="">
+                        <RadioGroupItem value="true" />
+                      </FormControl>
+                      <FormLabel className="font-normal text-md">Yes</FormLabel>
+                    </FormItem>
+
+                    <FormItem className="flex">
+                      <FormControl>
+                        <RadioGroupItem value="false" />
+                      </FormControl>
+                      <FormLabel className="font-normal text-md">No</FormLabel>
+                    </FormItem>
+                  </RadioGroup>
+
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormItem className="mt-4">
               <FormLabel>Tags:</FormLabel>
               <Input
                 {...form.register("tags")}

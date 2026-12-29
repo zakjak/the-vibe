@@ -124,6 +124,7 @@ export const articles = pgTable("articles", {
 	subCategory: text("sub_category"),
 	minRead: text("min_read"),
 	contributors: jsonb().default([]),
+	isOwner: boolean("is_owner").default(false),
 });
 
 export const emails = pgTable("emails", {

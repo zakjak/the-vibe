@@ -16,6 +16,7 @@ export const articles = table(
     date: t.timestamp().notNull().defaultNow(),
     imageCredit: t.varchar({ length: 250 }).notNull(),
     isDraft: t.boolean("is_draft"),
+    isOwner: t.boolean("is_owner").default(false),
     story: t.text().notNull(),
     minRead: t.text("min_read"),
     tags: t
