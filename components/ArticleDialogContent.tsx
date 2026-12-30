@@ -959,7 +959,8 @@ const ArticleDialogContent = ({
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="mt-4 font-semibold">
-                          Professional Title
+                          Professional Title (If person owns tha article, just
+                          write owner)
                         </FormLabel>
                         <FormControl className="mt-2">
                           <Input placeholder="e.g. Senior Editor" {...field} />

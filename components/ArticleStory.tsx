@@ -65,6 +65,8 @@ const ArticleStory = ({
     return notFound();
   }
 
+  console.log(articleStory?.article);
+
   return (
     <div className="lg:col-span-4 md:col-span-3 w-full col-span-6">
       <div className="">
@@ -116,111 +118,156 @@ const ArticleStory = ({
       </div>
       <div className="flex justify-between my-4 md:my-6">
         <div className="flex flex-col gap-3 w-full">
-          <div className="flex items-center gap-2">
-            <h2 className="font-semibold text-sm md:text-[1rem]">By </h2>
-            <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale ">
-              {articleStory?.article[1]?.map((user) => (
-                <Avatar key={user?.id}>
-                  <AvatarImage src={user?.image || "image"} alt="@shadcn" />
-                  <AvatarFallback className="font-bold">
-                    {user?.name?.charAt(0)}
-                  </AvatarFallback>
-                </Avatar>
-              ))}
-            </div>
+          {articleStory?.article[0]?.isOwner ? (
+            <div className="flex items-center gap-2">
+              <h2 className="font-semibold text-sm md:text-[1rem]">By </h2>
+              <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale ">
+                {articleStory?.article[1]?.map((user) => (
+                  <Avatar key={user?.id}>
+                    <AvatarImage src={user?.image || "image"} alt="@shadcn" />
+                    <AvatarFallback className="font-bold">
+                      {user?.name?.charAt(0)}
+                    </AvatarFallback>
+                  </Avatar>
+                ))}
+              </div>
 
-            <div className="flex gap-1">
-              {articleStory?.article[1].length < 2 && (
-                <Link
-                  href={`/profiles/${slugify(
-                    articleStory?.article[1][0]?.name as string,
-                  )}/${articleStory?.article[1][0]?.id}`}
-                  className="flex items-center gap-2 whitespace-nowrap hover:underline"
-                >
-                  {articleStory?.article[1][0]?.name}
-                </Link>
-              )}
-              {articleStory?.article[1].length > 1 && (
-                <NavigationMenu>
-                  <NavigationMenuList className="flex-wrap">
-                    <NavigationMenuList>
-                      <NavigationMenuItem>
-                        <NavigationMenuTrigger>
-                          +{articleStory?.article[1].length - 1} more{" "}
-                          {articleStory?.article[1].length - 1 > 1
-                            ? "people"
-                            : "person"}
-                        </NavigationMenuTrigger>
-                        <NavigationMenuContent>
-                          <ul className="">
-                            {articleStory?.article[1]?.map((user) => (
-                              <li className="row-span-3" key={user?.id}>
-                                <NavigationMenuLink asChild className="">
-                                  <Link
-                                    href={`/profiles/${slugify(
-                                      user?.name as string,
-                                    )}/${user?.id}`}
-                                  >
-                                    <div className="flex items-center gap-2 flex-nowrap px-2 py-2">
-                                      <Avatar key={user?.id}>
-                                        <AvatarImage
-                                          src={user?.image || "image"}
-                                          alt="@shadcn"
-                                        />
-                                        <AvatarFallback className="font-bold">
-                                          {user?.name?.charAt(0)}
-                                        </AvatarFallback>
-                                      </Avatar>
-                                      <span className="whitespace-nowrap">
-                                        {user?.name}
-                                      </span>
-                                    </div>
-                                  </Link>
-                                </NavigationMenuLink>
-                              </li>
-                            ))}
-                          </ul>
-                        </NavigationMenuContent>
-                      </NavigationMenuItem>
+              <div className="flex gap-1">
+                {articleStory?.article[1].length < 2 && (
+                  <Link
+                    href={`/profiles/${slugify(
+                      articleStory?.article[1][0]?.name as string,
+                    )}/${articleStory?.article[1][0]?.id}`}
+                    className="flex items-center gap-2 whitespace-nowrap hover:underline"
+                  >
+                    {articleStory?.article[1][0]?.name}
+                  </Link>
+                )}
+                {articleStory?.article[1].length > 1 && (
+                  <NavigationMenu>
+                    <NavigationMenuList className="flex-wrap">
+                      <NavigationMenuList>
+                        <NavigationMenuItem>
+                          <NavigationMenuTrigger>
+                            +{articleStory?.article[1].length - 1} more{" "}
+                            {articleStory?.article[1].length - 1 > 1
+                              ? "people"
+                              : "person"}
+                          </NavigationMenuTrigger>
+                          <NavigationMenuContent>
+                            <ul className="">
+                              {articleStory?.article[1]?.map((user) => (
+                                <li className="row-span-3" key={user?.id}>
+                                  <NavigationMenuLink asChild className="">
+                                    <Link
+                                      href={`/profiles/${slugify(
+                                        user?.name as string,
+                                      )}/${user?.id}`}
+                                    >
+                                      <div className="flex items-center gap-2 flex-nowrap px-2 py-2">
+                                        <Avatar key={user?.id}>
+                                          <AvatarImage
+                                            src={user?.image || "image"}
+                                            alt="@shadcn"
+                                          />
+                                          <AvatarFallback className="font-bold">
+                                            {user?.name?.charAt(0)}
+                                          </AvatarFallback>
+                                        </Avatar>
+                                        <span className="whitespace-nowrap">
+                                          {user?.name}
+                                        </span>
+                                      </div>
+                                    </Link>
+                                  </NavigationMenuLink>
+                                </li>
+                              ))}
+                            </ul>
+                          </NavigationMenuContent>
+                        </NavigationMenuItem>
+                      </NavigationMenuList>
                     </NavigationMenuList>
-                  </NavigationMenuList>
-                </NavigationMenu>
-              )}
-            </div>
-          </div>
-          <div className="flex flex-col gap-2 mt-3 border w-full p-4 rounded-lg shadow-md">
-            <div className="flex gap-2">
-              <FaUsers size={35} className="text-red-700" />
-              <div className="">
-                <h1 className="font-bold tracking-wide text-lg">
-                  Contributors:
-                </h1>
-                <p className="text-xs">This article was contributed to by:</p>
+                  </NavigationMenu>
+                )}
               </div>
             </div>
-
-            <div className="lg:flex gap-4 mt-2">
-              {articleStory?.article[0]?.contributors?.map(
-                (contributor, index) => (
-                  <div
-                    key={`${contributor.name}-${index}`}
-                    className="lg:flex gap-4 w-full mt-2 lg:mt-0"
+          ) : (
+            <div className="flex items-center">
+              <div className="flex items-center gap-2">
+                <Avatar>
+                  <AvatarImage
+                    src={articleStory?.article[1][0]?.image || "image"}
+                    alt="@shadcn"
+                  />
+                  <AvatarFallback className="font-bold">
+                    {articleStory?.article[1][0]?.name?.charAt(0)}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="">
+                  <h2 className="text-xs">Published by</h2>
+                  <Link
+                    href={`/profiles/${slugify(
+                      articleStory?.article[1][0]?.name as string,
+                    )}/${articleStory?.article[1][0]?.id}`}
+                    className="text-sm font-semibold hover:underline"
                   >
-                    {index > 0 && (
-                      <Separator className="w-[.1rem] h-full bg-black" />
-                    )}
-
-                    <div className="flex flex-col">
-                      <span className="text-lg font-semibold">
-                        {contributor.name}
-                      </span>
-                      <span className="text-xs">{contributor.title}</span>
+                    <div className="flex items-center gap-2">
+                      <p>{articleStory?.article[1][0]?.name}</p>
                     </div>
-                  </div>
-                ),
-              )}
+                  </Link>
+                </div>
+              </div>
+
+              <Separator className="bg-gray-400 h-[90%] w-0.5 mx-4" />
+
+              {articleStory?.article[0]?.contributors.map((contributor) => (
+                <div>
+                  {contributor?.title == "owner" && (
+                    <div className="text-sm">
+                      <h2 className="text-sm">by</h2>
+                      <p className="font-semibold">{contributor.name}</p>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
-          </div>
+          )}
+
+          {!!articleStory?.article[0]?.contributors.length && (
+            <div className="flex flex-col gap-2 mt-3 border w-full p-4 rounded-lg shadow-md">
+              <div className="flex gap-2">
+                <FaUsers size={35} className="text-red-700" />
+                <div className="">
+                  <h1 className="font-bold tracking-wide text-lg">
+                    Contributors:
+                  </h1>
+                  <p className="text-xs">This article was contributed to by:</p>
+                </div>
+              </div>
+
+              <div className="lg:flex gap-4 mt-2">
+                {articleStory?.article[0]?.contributors?.map(
+                  (contributor, index) => (
+                    <div
+                      key={`${contributor.name}-${index}`}
+                      className="lg:flex gap-4 w-full mt-2 lg:mt-0"
+                    >
+                      {index > 0 && (
+                        <Separator className="w-[.1rem] h-full bg-black" />
+                      )}
+
+                      <div className="flex flex-col">
+                        <span className="text-lg font-semibold">
+                          {contributor.name}
+                        </span>
+                        <span className="text-xs">{contributor.title}</span>
+                      </div>
+                    </div>
+                  ),
+                )}
+              </div>
+            </div>
+          )}
         </div>
         <div>
           {session?.user ? (

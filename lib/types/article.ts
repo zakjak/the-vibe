@@ -23,6 +23,7 @@ export type Article = {
   subCategory: string;
   disclaimer?: string;
   contributors: Contributor[];
+  isOwner: boolean;
 };
 
 export type Articles = {
